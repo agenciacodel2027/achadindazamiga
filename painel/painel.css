@@ -24,3 +24,7 @@ button.item{color:#3d0820;border-color:var(--linha)}.arte{display:block;margin-t
 details{margin:14px 0}summary{font-weight:700;padding:8px 0;cursor:pointer}
 .barra{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.barra b{font-size:1rem}.barra progress{grid-column:1/-1;width:100%;height:10px;accent-color:var(--vinho)}.topo select{width:auto;margin:0}
 #abas button{padding:16px 0;font-size:clamp(.68rem,3vw,.85rem)}
+/* revisão e barra de abas que rola no celular */
+#abas{overflow-x:auto}#abas button{flex:1 0 auto;padding:16px 12px;font-size:.85rem}
+.confere{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:.92rem}.confere li{padding-left:24px;position:relative}.confere li::before{content:"✓";position:absolute;left:2px;font-weight:700}
+.confere .olho{background:var(--creme);border-radius:8px;padding:6px 10px 6px 28px;font-weight:600}.confere .olho::before{content:"!";left:12px}

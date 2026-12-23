@@ -20,6 +20,23 @@ const foto = (a, extra) => { const b = h("button", { type: "button", className: 
 const card = a => h("article", { className: "card" }, foto(a, selo(a)), h("div", { className: "corpo" }, h("h3", { textContent: a.nome }), a.frase && h("p", { className: "frase", textContent: a.frase }), h("div", { className: "preco", textContent: preco(a) }), visto(a), comprar(a)));
 const mini = a => h("button", { type: "button", onclick: () => abrirProduto(a.id) }, h("span", { className: "q" }, img(a)), h("b", { textContent: preco(a) }), a.nome);
 
+/* "Separei pra você": guarda só neste aparelho os últimos produtos abertos. Nada é enviado. */
+const VISTOS = "achadin-vistos";
+const lerVistos = () => { try { const v = JSON.parse(localStorage.getItem(VISTOS)); return Array.isArray(v) ? v : []; } catch { return []; } };
+function guardarVisto(id) { try { localStorage.setItem(VISTOS, JSON.stringify([id, ...lerVistos().filter(x => x !== id)].slice(0, 12))); } catch { /* navegação privada: segue sem guardar */ } separar(); }
+function separar() {
+  const vistos = lerVistos().map(i => porId[i]).filter(Boolean); if (!vistos.length) return;
+  const cats = [...new Set(vistos.map(a => a.categoria))], novos = cats.flatMap(k => itens.filter(a => a.categoria === k && !vistos.includes(a)).sort((a, b) => (a.ranking || 99) - (b.ranking || 99)).slice(0, 4));
+  $("pravoce").hidden = false; $("listaPravoce").replaceChildren(...[...vistos.slice(0, 3), ...novos].slice(0, 8).map(card));
+}
+/* Setas embaixo de cada fileira; somem quando tudo já cabe na tela */
+function porSetas(t) {
+  const seta = (txt, nome, lado) => { const b = h("button", { type: "button", textContent: txt, onclick: () => t.scrollBy({ left: lado * t.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }) }); b.setAttribute("aria-label", nome); return b; };
+  const v = seta("‹", "Ver anteriores", -1), f = seta("›", "Ver próximos", 1), d = h("div", { className: "setas" }, v, f);
+  const ver = () => { d.hidden = t.scrollWidth <= t.clientWidth + 4; v.disabled = t.scrollLeft < 4; f.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4; };
+  t.after(d); t.addEventListener("scroll", ver, { passive: true }); new ResizeObserver(ver).observe(t); new MutationObserver(ver).observe(t, { childList: true }); ver();
+}
+
 /* Página do produto: endereço próprio (#p/id), então dá para mandar o link e o voltar do celular fecha */
 function abrirProduto(id) { history.pushState(null, "", "#p/" + id); rota(); contar("detalhe-" + id); }
 function rota() {
@@ -35,6 +52,7 @@ function rota() {
     h("div", { className: "compra" }, h("div", { className: "preco", textContent: preco(a) }), comprar(a))));
   if (!d.open) d.showModal();
   d.scrollTop = 0;
+  guardarVisto(a.id);
 }
 $("produto").addEventListener("close", () => { if (location.hash.startsWith("#p/")) history.replaceState(null, "", location.pathname + location.search); });
 $("produto").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
@@ -123,7 +141,8 @@ async function abrir() {
   $("temas").append(...Object.keys(TEMAS).filter(t => itens.some(TEMAS[t])).map(t => {
     const b = h("button", { type: "button", onclick: () => { tema = t; $("busca").value = ""; mostrar(); } }, h("img", { alt: "", loading: "lazy", src: (porId[CAPA[t]] || itens.find(TEMAS[t])).foto || "logo.svg" }), h("span", { textContent: t })); b.dataset.t = t; return b;
   }));
-  $("busca").oninput = mostrar; $("ordem").onchange = mostrar; mostrar(); rota();
+  $("busca").oninput = mostrar; $("ordem").onchange = mostrar; mostrar(); separar(); rota();
+  document.querySelectorAll(".trilho").forEach(porSetas);
   if (/^[a-z0-9-]+$/.test(c.contador || "")) {
     const s = h("script", { async: true, src: "https://gc.zgo.at/count.js" }); s.dataset.goatcounter = "https://" + c.contador + ".goatcounter.com/count"; document.body.append(s);
   }

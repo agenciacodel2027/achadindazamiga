@@ -143,6 +143,64 @@
       ],
       "status": "publicado",
       "erro": ""
+    },
+    {
+      "id": "auto-colcha-bouti-2026-12-24",
+      "auto": true,
+      "produto": "colcha-bouti",
+      "data": "2026-12-24T12:00",
+      "formato": "Foto",
+      "tema": "Kit colcha bouti dupla face, casal",
+      "legenda": "Facilita a vida, viu? Kit colcha bouti dupla face, casal. Vira do avesso e o quarto muda. Confere a estampa e o tamanho. Na Shopee, 30 mil+ vendidos. R$ 68,85 no dia 23/12, e o preço pode mudar. Ficaria na sua casa ou é presente? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/colcha-bouti-2026-12-24.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-conjunto-cropped-2026-12-24",
+      "auto": true,
+      "produto": "conjunto-cropped",
+      "data": "2026-12-24T19:00",
+      "formato": "Reel",
+      "tema": "Conjunto cropped e short-saia com fivela",
+      "legenda": "Olha o que eu garimpei. Conjunto cropped e short-saia com fivela. Já vem combinando, é só vestir. Na Shopee, 8 mil+ vendidos. R$ 63,00 no dia 23/12, e o preço pode mudar. Usaria no trabalho ou no passeio? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/conjunto-cropped-2026-12-24.mp4"
+      ],
+      "capa": "fotos/auto/conjunto-cropped-2026-12-24-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-mascara-teia-2026-12-25",
+      "auto": true,
+      "produto": "mascara-teia",
+      "data": "2026-12-25T12:00",
+      "formato": "Foto",
+      "tema": "Máscara capilar Teia Marroquina, 500 g",
+      "legenda": "Cinco minutos e pronto. Máscara capilar Teia Marroquina, 500 g. Pro dia de cuidar do cabelo em casa. Na Shopee, 7 mil+ vendidos. R$ 31,98 no dia 23/12, e o preço pode mudar. Você já usa algo assim? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/mascara-teia-2026-12-25.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-biquini-pink-2026-12-25",
+      "auto": true,
+      "produto": "biquini-pink",
+      "data": "2026-12-25T19:00",
+      "formato": "Reel",
+      "tema": "Biquíni pink com calcinha de cintura alta",
+      "legenda": "Praia marcada? Biquíni pink com calcinha de cintura alta. Cor de verão, com bojo e forro. Na Shopee, 4 mil+ vendidos. R$ 36,96 no dia 23/12, e o preço pode mudar. Praia ou piscina? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/biquini-pink-2026-12-25.mp4"
+      ],
+      "capa": "fotos/auto/biquini-pink-2026-12-25-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
     }
   ]
 }

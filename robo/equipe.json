@@ -1,0 +1,55 @@
+{
+  "robos": {
+    "buscador": {
+      "nome": "Buscador",
+      "faz": "Procura os mais vendidos da Shopee e pega o seu link.",
+      "ligado": true,
+      "ultima": "2026-12-23T10:35",
+      "resultado": "Esperando a chave da Shopee (AppID e Senha).",
+      "avisos": [
+        "A conta precisa pedir o acesso em Abrir API, na área de afiliados da Shopee."
+      ],
+      "ok": true
+    },
+    "vitrine": {
+      "nome": "Vitrine",
+      "faz": "Atualiza os preços do site e avisa o que saiu do ar.",
+      "ligado": true,
+      "ultima": "2026-12-23T10:35",
+      "resultado": "0 preço(s) atualizado(s).",
+      "avisos": [],
+      "ok": true
+    },
+    "marketing": {
+      "nome": "Marketing",
+      "faz": "Monta arte, vídeo curto e legenda para o Instagram.",
+      "ligado": true,
+      "ultima": "2026-12-23T10:35",
+      "resultado": "4 post(s) montado(s), 4 esperando você.",
+      "avisos": [],
+      "ok": true
+    },
+    "comercial": {
+      "nome": "Comercial",
+      "faz": "Escreve a mensagem do dia para o grupo do WhatsApp.",
+      "ligado": true,
+      "ultima": "2026-12-23T10:35",
+      "resultado": "Mensagem do grupo pronta para copiar.",
+      "avisos": [],
+      "ok": true
+    },
+    "postador": {
+      "nome": "Postador",
+      "faz": "Publica no Instagram só o que você aprovou.",
+      "ligado": true,
+      "ultima": "",
+      "resultado": "Ainda não rodou.",
+      "avisos": [],
+      "ok": true
+    }
+  },
+  "mensagem": {
+    "data": "2026-12-23",
+    "texto": "🛍️ *Achadinhos de hoje*\n\n*Kit com 5 calcinhas de cintura alta*\nR$ 39,99 (visto em 22/12) na Shopee\nhttps://s.shopee.com.br/2BHR1CdIGu\n\n*Regata forrada de decote quadrado*\nR$ 26,12 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/3VmobfKcAn\n\n*Biquíni pink com calcinha de cintura alta*\nR$ 36,96 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/1gLAQJnBlV\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
+  }
+}
