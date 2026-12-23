@@ -4,41 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Achadin dazamiga | Achadinhos de moda, casa e beleza</title>
-<meta name="description" content="Achadinhos da Shein garimpados pela Achadin dazamiga: moda, praia, beleza e casa, com link direto.">
+<meta name="description" content="Looks, praia, maquiagem e casa: achados da Shein e da Shopee garimpados pela Achadin dazamiga, com link direto.">
+<meta property="og:title" content="Achadin dazamiga">
+<meta property="og:description" content="Looks, praia, maquiagem e casa: achados da Shein e da Shopee com link direto.">
+<meta property="og:image" content="https://agenciacodel2027.github.io/achadindazamiga/fotos/biquini-amarelo.jpg">
 <meta name="theme-color" content="#ff4f64">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
-<header class="topo">
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="logo.svg" alt="" width="36" height="36"><span id="nome">Achadin dazamiga</span></a>
+  <nav aria-label="Seções"><a href="#top">Mais vendidos</a><a href="#looks">Looks</a><a href="#achados">Todos</a></nav>
+</header>
+<div class="luzes" id="luzes" aria-hidden="true" hidden></div>
+<section class="abre" id="inicio">
+  <figure id="cena"><img id="vendedora" alt="Vendedora virtual da Achadin mostrando os achados" width="720" height="900"><video id="filme" muted loop playsinline preload="metadata" aria-hidden="true" hidden></video><p id="balao" class="balao" hidden></p><button id="veste" class="etiqueta" type="button" hidden></button><button id="som" class="som" type="button" hidden>Ligar o som</button><button id="pausa" class="pausa" type="button" hidden>Pausar</button></figure>
   <div class="fala">
-    <h1 id="nome">Achadin dazamiga</h1>
-    <p id="frase"></p>
-    <p class="convite">Separei os achados em alta na Shein. Escolhe o seu e compra direto lá.</p>
-    <a class="botao claro" href="#achados">Ver os achados</a>
-    <a class="lojinha" id="lojinha" target="_blank" rel="sponsored noopener">Abrir a lojinha completa</a>
+    <h1 id="frase"></h1>
+    <p>Os mais vendidos da semana, looks prontos e achados até R$ 30. Escolheu, é só tocar e comprar na loja.</p>
+    <a class="botao claro" href="#top">Ver os mais vendidos</a>
     <p class="aviso">Publicidade: ganho comissão quando você compra pelos meus links.</p>
   </div>
-  <figure><img id="vendedora" alt="Vendedora virtual da Achadin, de camisa listrada e calça jeans" width="600" height="800"><figcaption>Vendedora virtual, criada com IA</figcaption></figure>
-</header>
+  <div class="lado" id="lado"></div>
+</section>
 <section class="cupom" id="cupom" hidden>
-  <div><strong id="cupomTexto"></strong><span id="cupomRegra"></span></div>
+  <p><strong id="cupomTexto"></strong> <span id="cupomRegra"></span></p>
   <button id="copiar" type="button"></button>
 </section>
 <main>
-  <section id="top" hidden><h2>Mais vendidos</h2><p id="rankingTexto"></p><div id="trilho" class="trilho"></div></section>
-  <h2 id="achados">Todos os achados</h2>
-  <div class="busca"><input id="busca" type="search" placeholder="Buscar: vestido, rímel, biquíni" aria-label="Buscar achado">
-  <select id="ordem" aria-label="Ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
-  <nav id="filtros" aria-label="Categorias"></nav>
-  <div id="grade" class="grade" aria-live="polite"></div>
+  <section id="top" class="bloco" hidden><h2>Todo mundo tá levando</h2><p id="rankingTexto"></p><div id="trilho" class="trilho" tabindex="0" aria-label="Mais vendidos"></div></section>
+  <section id="epoca" hidden><div class="bloco"><div class="topo"><div><h2 id="epocaTitulo"></h2><p id="epocaTexto"></p></div><img class="pose" src="fotos/pose-risada.webp" alt="" loading="lazy"></div><div id="epocaItens" class="trilho" tabindex="0"></div></div></section>
+  <section id="videos" class="bloco" hidden><h2>Vê rapidinho</h2><p>Toque no vídeo para ligar o som.</p><div id="listaVideos" class="trilho" tabindex="0" aria-label="Vídeos"></div></section>
+  <section id="shopee" class="faixa rosa" hidden><div class="bloco"><h2>Saindo muito na Shopee</h2><p>Vendas mostradas pela Shopee em 22/12. Casa, moda e praia.</p><div id="listaShopee" class="trilho" tabindex="0" aria-label="Achados da Shopee"></div></div></section>
+  <section id="precisa" class="bloco" hidden><div class="topo"><div><h2>Tá precisando de quê?</h2><p>A situação você já conhece. O achado tá aqui.</p></div><img class="pose" src="fotos/pose-surpresa.webp" alt="" loading="lazy"></div><div id="listaPrecisa"></div></section>
+  <section id="looks" class="faixa" hidden><div class="bloco"><div class="topo"><div><h2>Look pronto, é só escolher</h2><p>Montei as combinações. Leva tudo ou só a peça que faltava.</p></div><img class="pose" src="fotos/pose-cintura.webp" alt="" loading="lazy"></div><div id="listaLooks"></div></div></section>
+  <section id="estrela" hidden></section>
+  <section class="bloco">
+    <div class="topo"><h2 id="achados">O que você tá procurando?</h2><img class="pose" src="fotos/pose-lado.webp" alt="" loading="lazy"></div>
+    <div id="temas" class="temas"></div>
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar: vestido, rímel, biquíni" aria-label="Buscar achado">
+    <select id="ordem" aria-label="Ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
+    <p id="quantos" role="status"></p>
+    <div id="grade" class="grade"></div>
+  </section>
 </main>
 <footer>
-  <a id="insta" target="_blank" rel="noopener">Seguir no Instagram</a>
-  <p>Preço e estoque mudam a qualquer hora. Vale o que aparecer na Shein. A compra, a entrega e a troca são feitas pela Shein. Esta página não é o site oficial da Shein.</p>
+  <div><a id="lojinha" target="_blank" rel="sponsored noopener">Abrir a lojinha completa na Shein</a><a id="insta" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+  <p>Preço e estoque mudam a qualquer hora. Vale o que aparecer na loja. A compra, a entrega e a troca são feitas pela loja de cada produto. Esta página não é o site oficial da Shein nem da Shopee. As imagens da vendedora são feitas com IA.</p>
 </footer>
-<script src="pagina.js"></script>
+<dialog id="produto" aria-labelledby="pNome"></dialog>
+<script src="pagina.js?v=2"></script>
 </body>
 </html>

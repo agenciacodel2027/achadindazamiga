@@ -3,13 +3,13 @@
 const TESTE = ["localhost", "127.0.0.1"].includes(location.hostname);
 const DONO = location.hostname.split(".")[0], SITE = location.pathname.split("/")[1], GESTAO = SITE + "-gestao";
 const ARQ = { dados: [SITE, "dados.json", "../dados.json"], marketing: [SITE, "robo/marketing.json", "../robo/marketing.json"], vendas: [GESTAO, "vendas.json", "../../gestao/vendas.json"] };
-const CATS = ["Moda", "Praia", "Beleza", "Casa"], FORM = ["Foto", "Carrossel", "Reel", "Stories"];
+const CATS = ["Moda", "Praia", "Beleza", "Casa", "Acessórios", "Calçados", "Masculino", "Infantil", "Eletrônicos", "Pet"], FORM = ["Foto", "Carrossel", "Reel", "Stories"];
 const $ = id => document.getElementById(id), D = {}, SHA = {};
 const real = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const hoje = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const https = u => /^https:\/\/\S+$/i.test(u);
-let chave = sessionStorage.achadin || localStorage.achadin || "", aba = "Início", timer;
+let chave = sessionStorage.achadin || localStorage.achadin || "", aba = "Hoje", timer;
 
 function h(tag, props, ...filhos) { const e = document.createElement(tag); Object.assign(e, props); e.append(...filhos.filter(f => f != null && f !== false)); return e; }
 function recado(t) { $("recado").textContent = t; clearTimeout(timer); timer = setTimeout(() => $("recado").textContent = "", 6000); }
@@ -58,22 +58,24 @@ function campo(rot, tipo, valor, op) {
   else { e = h("input", { type: tipo, ...op }); if (tipo === "checkbox") e.checked = !!valor; else if (tipo !== "file") e.value = valor ?? ""; }
   return { e, no: tipo === "checkbox" ? h("label", { className: "c" }, e, rot) : h("label", {}, rot, e) };
 }
-function form(titulo, cs, salvar, voltar = true) {
-  $("tela").replaceChildren(h("h2", { textContent: titulo }), ...Object.values(cs).map(c => c.no), h("div", { className: "l" }, bt("Salvar", salvar, 1), voltar && bt("Voltar", mostrar)));
+function form(titulo, cs, salvar, voltar = true, extras = []) {
+  const nos = Object.entries(cs), mais = nos.filter(([k]) => extras.includes(k)).map(([, c]) => c.no);
+  $("tela").replaceChildren(...[h("h2", { textContent: titulo }), ...nos.filter(([k]) => !extras.includes(k)).map(([, c]) => c.no), mais.length && h("details", {}, h("summary", { textContent: "Mais opções" }), ...mais), h("div", { className: "l" }, bt("Salvar", salvar, 1), voltar && bt("Voltar", mostrar))].filter(Boolean));
   scrollTo(0, 0);
 }
 const trocar = (lista, item) => { const i = lista.findIndex(x => x.id === item.id); i < 0 ? lista.unshift(item) : lista[i] = item; };
 const apagar = (arq, lista, item, nome) => bt("Apagar", async () => { if (confirm("Apagar " + nome + "?")) await mudar(arq, d => d[lista] = d[lista].filter(x => x.id !== item.id)); });
 
 function editarAchado(a = { id: id(), ativo: true }) {
-  const c = { nome: campo("Nome do achado", "text", a.nome), cat: campo("Categoria", "select", a.categoria, CATS), preco: campo("Preço em R$ (vazio = ver preço)", "number", a.preco, { step: "0.01", min: "0" }), link: campo("Seu link de afiliada", "url", a.link), foto: campo(a.foto ? "Trocar a foto" : "Foto", "file", "", { accept: "image/*" }), rk: campo("Posição nos mais vendidos (0 = fora)", "number", a.ranking || 0, { min: "0", step: "1" }), selo: campo("Selo na foto", "text", a.selo), dest: campo("Mostrar primeiro", "checkbox", a.destaque), at: campo("Aparece na página", "checkbox", a.ativo) };
-  form("Achado", c, async () => {
+  const novo = !a.nome, c = { link: campo("Link de afiliada (Shein ou Shopee)", "url", a.link), nome: campo("Nome", "text", a.nome), preco: campo("Preço em R$", "number", a.preco, { step: "0.01", min: "0", inputMode: "decimal" }), foto: campo(a.foto ? "Trocar a foto" : "Foto", "file", "", { accept: "image/*" }), cat: campo("Categoria", "select", a.categoria, CATS), at: campo("Aparece na vitrine", "checkbox", a.ativo), frase: campo("Frase que dá vontade", "text", a.frase), dest: campo("Mostrar primeiro", "checkbox", a.destaque), selo: campo("Selo na foto", "text", a.selo), rk: campo("Posição nos mais vendidos (0 = fora)", "number", a.ranking || 0, { min: "0", step: "1" }) };
+  form(novo ? "Novo produto" : a.nome, c, async () => {
     const nome = c.nome.e.value.trim(), link = c.link.e.value.trim(), preco = Number(c.preco.e.value) || null;
-    if (!nome) throw new Error("Escreva o nome do achado.");
+    if (!nome) throw new Error("Escreva o nome do produto.");
     if (link && !https(link)) throw new Error("O link precisa começar com https://");
     const foto = c.foto.e.files[0] ? await subir(c.foto.e.files[0]) : a.foto || "";
-    await mudar("dados", d => trocar(d.achados, { ...a, nome, categoria: c.cat.e.value, preco, precoVisto: preco ? hoje() : "", link, foto, ranking: Number(c.rk.e.value) || 0, selo: c.selo.e.value.trim(), destaque: c.dest.e.checked, ativo: c.at.e.checked }));
-  });
+    await mudar("dados", d => trocar(d.achados, { ...a, nome, categoria: c.cat.e.value, preco, precoVisto: preco ? hoje() : "", link, foto, frase: c.frase.e.value.trim(), ranking: Number(c.rk.e.value) || 0, selo: c.selo.e.value.trim(), destaque: c.dest.e.checked, ativo: c.at.e.checked }));
+  }, true, ["frase", "dest", "selo", "rk"]);
+  if (!novo) $("tela").append(h("div", { className: "l" }, apagar("dados", "achados", a, a.nome)));
 }
 function editarPost(p = { id: id(), status: "rascunho", midia: [] }) {
   const c = { tema: campo("Assunto", "text", p.tema), f: campo("Formato", "select", p.formato, FORM), data: campo("Dia e hora (Brasília)", "datetime-local", p.data), leg: campo("Legenda", "textarea", p.legenda), m: campo(p.midia.length ? "Trocar arquivos (" + p.midia.length + " agora)" : "Fotos ou vídeo MP4", "file", "", { accept: "image/*,video/mp4", multiple: true }) };
@@ -91,13 +93,17 @@ function falta(p) {
   if (!TESTE && p.formato === "Foto" && (n !== 1 || v)) return "Foto precisa de uma imagem.";
   if (!TESTE && p.formato === "Carrossel" && (n < 2 || n > 10)) return "Carrossel precisa de 2 a 10 arquivos.";
   if (!TESTE && p.formato === "Stories" && n !== 1) return "Stories precisa de um arquivo.";
-  if (p.data < new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 16)) return "Esse horário já passou. Escolha outro.";
+  if (p.data < agora()) return "Esse horário já passou. Escolha outro.";
   return "";
 }
+const caminho = m => /^(https|blob):/.test(m) ? m : "../" + m;
+const midia = m => h("a", { className: "arte", href: caminho(m), target: "_blank", rel: "noopener" }, /\.mp4$/i.test(m) ? h("video", { src: caminho(m), muted: true, controls: true, preload: "metadata" }) : h("img", { src: caminho(m), alt: "Abrir a arte", loading: "lazy" }));
+const agora = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 16);
+const noAr = p => p.status === "aprovado" && Date.parse(p.data + ":00-03:00") < Date.now() - 2 * 36e5;
 function cardPost(p) {
   const muda = s => mudar("marketing", d => d.posts.find(x => x.id === p.id).status = s), livre = ["rascunho", "aprovado", "erro"].includes(p.status);
   return h("div", { className: "item" }, h("span", { className: "tag " + p.status, textContent: p.status }), h("h3", { textContent: p.tema }),
-    h("p", { className: "s", textContent: p.formato + ", " + p.data.slice(0, 10).split("-").reverse().join("/") + " às " + p.data.slice(11, 16) }), h("p", { textContent: p.legenda }),
+    h("p", { className: "s", textContent: p.formato + ", " + p.data.slice(0, 10).split("-").reverse().join("/") + " às " + p.data.slice(11, 16) }), h("p", { textContent: p.legenda }), p.midia[0] && midia(p.midia[0]), noAr(p) && h("p", { className: "s", textContent: "Já passou da hora e não saiu. Poste pelo celular e toque em Já postei." }),
     p.erro && h("p", { className: "s", textContent: "Problema: " + p.erro }),
     p.status === "publicando" && h("p", { className: "s", textContent: "Confira no Instagram se saiu antes de tentar de novo." }),
     h("div", { className: "l" }, ["rascunho", "erro"].includes(p.status) && bt("Aprovar", async () => { const f = falta(p); if (f) throw new Error(f); await muda("aprovado"); }, 1),
@@ -111,25 +117,39 @@ function editarVenda(v = { id: id(), data: hoje() }) {
     await mudar("vendas", d => trocar(d.vendas, { id: v.id, data: c.data.e.value, achado: c.a.e.value, valor: Number(c.v.e.value) || 0, comissao: Number(c.k.e.value) || 0, situacao: c.s.e.value }));
   });
 }
+const velho = a => a.ativo && a.preco && (Date.now() - Date.parse(a.precoVisto)) > 3 * 864e5;
+const aberto = p => ["rascunho", "erro", "publicando"].includes(p.status) || noAr(p);
+function conferir(a) { // preço e link sem sair da tela
+  const v = h("input", { type: "number", step: "0.01", min: "0", inputMode: "decimal", value: a.preco || "" }); v.setAttribute("aria-label", "Preço de " + a.nome);
+  return h("div", { className: "item linha" }, a.foto && h("img", { src: caminho(a.foto), alt: "", loading: "lazy" }), h("div", {}, h("h3", { textContent: a.nome }), h("div", { className: "l" }, a.link && h("a", { className: "bt", href: a.link, target: "_blank", rel: "noopener", textContent: "Abrir na loja" }), v,
+    bt("Salvar preço", () => { const n = Number(v.value); if (!n) throw new Error("Escreva o preço."); return mudar("dados", d => Object.assign(d.achados.find(x => x.id === a.id), { preco: n, precoVisto: hoje() })); }, 1), bt("Esgotou", () => mudar("dados", d => d.achados.find(x => x.id === a.id).ativo = false)))));
+}
+let procura = "";
 const TELAS = {
-  "Início"() {
-    const vs = D.vendas.vendas.filter(v => v.data.startsWith(hoje().slice(0, 7)) && v.situacao !== "Cancelada"), at = D.dados.achados.filter(a => a.ativo), ps = D.marketing.posts;
-    const n = (t, v) => h("div", { className: "item" }, h("b", { textContent: v }), t), por = {}; vs.forEach(v => por[v.achado] = (por[v.achado] || 0) + v.comissao);
-    const top = Object.entries(por).sort((a, b) => b[1] - a[1]).slice(0, 5), fila = ps.filter(p => ["rascunho", "erro", "publicando"].includes(p.status)).sort((a, b) => a.data.localeCompare(b.data));
-    return [h("h2", { textContent: "Este mês" }), h("div", { className: "n" }, n("vendas", vs.length), n("de comissão", real(vs.reduce((s, v) => s + v.comissao, 0))), n("achados na página", at.length), n("posts aprovados", ps.filter(p => p.status === "aprovado").length)),
-      h("div", { className: "item" }, h("h3", { textContent: "Para arrumar" }), h("p", { textContent: at.filter(a => !a.link).length + " achados sem link próprio\n" + at.filter(a => !a.foto).length + " achados sem foto\n" + at.filter(a => a.preco && (Date.now() - Date.parse(a.precoVisto)) > 6048e5).length + " preços vistos há mais de 7 dias" })),
-      top.length && h("div", { className: "item" }, h("h3", { textContent: "O que mais rendeu" }), h("p", { textContent: top.map(t => t[0] + ": " + real(t[1])).join("\n") })),
-      h("h2", { textContent: "Esperando você" }), ...(fila.length ? fila.slice(0, 3).map(cardPost) : [h("p", { textContent: "Nenhum post esperando." })])];
+  "Hoje"() {
+    const vs = D.vendas.vendas.filter(v => v.data.startsWith(hoje().slice(0, 7)) && v.situacao !== "Cancelada"), fila = D.marketing.posts.filter(aberto).sort((a, b) => a.data.localeCompare(b.data)), pr = D.dados.achados.filter(velho), sem = D.dados.achados.filter(a => a.ativo && !a.link);
+    return [h("div", { className: "mes" }, h("b", { textContent: real(vs.reduce((s, v) => s + v.comissao, 0)) }), "de comissão neste mês, em " + vs.length + (vs.length === 1 ? " venda" : " vendas")),
+      h("div", { className: "atalhos" }, bt("Lançar venda", () => editarVenda(), 1), bt("Novo produto", () => editarAchado()), bt("Novo post", () => editarPost())),
+      h("h2", { textContent: fila.length ? "Aprovar posts (" + fila.length + ")" : "Nenhum post esperando" }), ...fila.slice(0, 2).map(cardPost), fila.length > 2 && bt("Ver todos os posts", () => { aba = "Posts"; mostrar(); scrollTo(0, 0); }),
+      sem.length && h("h2", { textContent: "Produtos sem link (" + sem.length + ")" }), ...sem.slice(0, 5).map(a => h("div", { className: "item" }, h("h3", { textContent: a.nome }), bt("Pôr o link", () => editarAchado(a)))),
+      pr.length && h("h2", { textContent: "Conferir preço (" + pr.length + ")" }), ...pr.slice(0, 5).map(conferir)];
   },
-  "Achados": () => [h("h2", { textContent: "Achados" }), bt("Novo achado", () => editarAchado(), 1), ...D.dados.achados.map(a => h("div", { className: "item" }, h("h3", { textContent: a.nome }), h("p", { className: "s", textContent: a.categoria + ", " + (a.preco ? real(a.preco) : "sem preço") + (a.ativo ? "" : ", escondido") + (a.link ? "" : ", sem link próprio") }), h("div", { className: "l" }, bt("Editar", () => editarAchado(a)), bt(a.ativo ? "Esconder" : "Mostrar", () => mudar("dados", d => { const x = d.achados.find(y => y.id === a.id); x.ativo = !x.ativo; })), apagar("dados", "achados", a, a.nome))))],
-  "Marketing": () => [h("h2", { textContent: "Marketing" }), h("p", { textContent: "O robô só posta o que estiver aprovado." }), bt("Novo post", () => editarPost(), 1), ...[...D.marketing.posts].sort((a, b) => a.data.localeCompare(b.data)).map(cardPost)],
-  "Vendas": () => [h("h2", { textContent: "Vendas" }), h("p", { textContent: "Copie os valores do painel de afiliada da Shein." }), bt("Lançar venda", () => editarVenda(), 1), ...[...D.vendas.vendas].sort((a, b) => b.data.localeCompare(a.data)).map(v => h("div", { className: "item" }, h("span", { className: "tag", textContent: v.situacao }), h("h3", { textContent: v.achado }), h("p", { textContent: v.data.split("-").reverse().join("/") + "\nCompra " + real(v.valor) + ", comissão " + real(v.comissao) }), h("div", { className: "l" }, bt("Editar", () => editarVenda(v)), apagar("vendas", "vendas", v, "esta venda"))))],
-  "Página"() {
-    const k = D.dados.config, c = { nome: campo("Nome", "text", k.nome), frase: campo("Frase", "text", k.frase), rt: campo("Texto dos mais vendidos", "text", k.rankingTexto), loja: campo("Link da lojinha na Shein", "url", k.lojinha), ct: campo("Cupom: texto (vazio esconde)", "text", k.cupom.texto), cr: campo("Cupom: regra", "text", k.cupom.regra), cc: campo("Cupom: código", "text", k.cupom.codigo), g: campo("Contador de cliques: código do GoatCounter", "text", k.contador) };
-    form("Página e links", c, async () => {
+  "Produtos"() {
+    const lista = h("div"), b = h("input", { type: "search", placeholder: "Buscar produto", value: procura }); b.setAttribute("aria-label", "Buscar produto");
+    const limpo = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const ver = () => lista.replaceChildren(...D.dados.achados.filter(a => limpo(a.nome + " " + a.categoria).includes(limpo(procura))).map(a => h("button", { type: "button", className: "item linha", onclick: () => editarAchado(a) }, h("img", { src: caminho(a.foto || "logo.svg"), alt: "", loading: "lazy" }), h("span", {}, h("b", { textContent: a.nome }), (a.preco ? real(a.preco) : "Sem preço") + (a.ativo ? "" : ", escondido") + (a.link ? "" : ", sem link")))));
+    b.oninput = () => { procura = b.value; ver(); }; ver();
+    return [h("div", { className: "topo" }, h("h2", { textContent: "Produtos" }), bt("Novo produto", () => editarAchado(), 1)), b, lista];
+  },
+  "Posts": () => [h("div", { className: "topo" }, h("h2", { textContent: "Posts" }), bt("Novo post", () => editarPost(), 1)), h("p", { textContent: "Só sai o que você aprovar." }), ...[...D.marketing.posts].sort((a, b) => aberto(b) - aberto(a) || a.data.localeCompare(b.data)).map(cardPost)],
+  "Vendas": () => [h("div", { className: "topo" }, h("h2", { textContent: "Vendas" }), bt("Lançar venda", () => editarVenda(), 1)), h("p", { textContent: "Copie os valores do painel de afiliada da loja." }), ...[...D.vendas.vendas].sort((a, b) => b.data.localeCompare(a.data)).map(v => h("div", { className: "item" }, h("span", { className: "tag", textContent: v.situacao }), h("h3", { textContent: v.achado }), h("p", { textContent: v.data.split("-").reverse().join("/") + "\nCompra " + real(v.valor) + ", comissão " + real(v.comissao) }), h("div", { className: "l" }, bt("Editar", () => editarVenda(v)), apagar("vendas", "vendas", v, "esta venda"))))],
+  "Ajustes"() {
+    const k = D.dados.config, at = D.dados.achados.filter(a => a.ativo), porNome = n => (at.find(a => a.nome === n) || {}).id || "", nomeDe = i => (at.find(a => a.id === i) || {}).nome;
+    const c = { ct: campo("Cupom (vazio esconde)", "text", k.cupom.texto), cr: campo("Regra do cupom", "text", k.cupom.regra), cc: campo("Código do cupom", "text", k.cupom.codigo), es: campo("Peça estrela, a foto grande", "select", nomeDe(k.estrela), ["Nenhuma", ...at.map(a => a.nome)]), nome: campo("Nome da página", "text", k.nome), frase: campo("Frase de abertura fora das datas especiais", "text", k.frase), rt: campo("Texto dos mais vendidos", "text", k.rankingTexto), loja: campo("Link da lojinha na Shein", "url", k.lojinha), g: campo("Contador de cliques: código do GoatCounter", "text", k.contador) };
+    form("Ajustes", c, async () => {
       if (!https(c.loja.e.value.trim())) throw new Error("O link da lojinha precisa começar com https://");
-      await mudar("dados", d => Object.assign(d.config, { nome: c.nome.e.value.trim(), frase: c.frase.e.value.trim(), rankingTexto: c.rt.e.value.trim(), lojinha: c.loja.e.value.trim(), contador: c.g.e.value.trim(), cupom: { texto: c.ct.e.value.trim(), regra: c.cr.e.value.trim(), codigo: c.cc.e.value.trim() } }));
-    }, false);
+      await mudar("dados", d => Object.assign(d.config, { nome: c.nome.e.value.trim(), frase: c.frase.e.value.trim(), rankingTexto: c.rt.e.value.trim(), lojinha: c.loja.e.value.trim(), contador: c.g.e.value.trim(), estrela: porNome(c.es.e.value), cupom: { texto: c.ct.e.value.trim(), regra: c.cr.e.value.trim(), codigo: c.cc.e.value.trim() } }));
+    }, false, ["nome", "frase", "rt", "loja", "g"]);
   }
 };
 function mostrar() {

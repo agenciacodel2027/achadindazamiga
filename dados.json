@@ -11,7 +11,34 @@
       "codigo": ""
     },
     "rankingTexto": "Mais vendidos da Shein na semana de 14 a 20/12",
-    "vendedora": "fotos/vendedora.jpg"
+    "vendedora": "fotos/abertura.jpg",
+    "vendedoraVeste": "calca-jeans",
+    "estrela": "vestido-franzido",
+    "abertura": {
+      "video": "fotos/abertura.mp4",
+      "cenas": [
+        {
+          "de": 0,
+          "id": "calca-jeans",
+          "fala": "Cintura alta e soltinha na perna"
+        },
+        {
+          "de": 5.5,
+          "id": "kit-sakura",
+          "fala": "Um mimo pra você também"
+        },
+        {
+          "de": 11.8,
+          "id": "brincos-flor",
+          "fala": "Tem achado até R$ 30, viu?"
+        },
+        {
+          "de": 15,
+          "id": "calca-jeans",
+          "fala": "Escolheu? Toca e vê o preço"
+        }
+      ]
+    }
   },
   "achados": [
     {
@@ -25,7 +52,8 @@
       "destaque": false,
       "ranking": 1,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pra abrir o olhar em um minuto, antes de sair."
     },
     {
       "id": "adesivo-silicone",
@@ -38,7 +66,8 @@
       "destaque": false,
       "ranking": 2,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pro vestido em que sutiã nenhum funciona."
     },
     {
       "id": "gel-sobrancelha",
@@ -51,12 +80,13 @@
       "destaque": false,
       "ranking": 3,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Sobrancelha no lugar, sem perder tempo no espelho."
     },
     {
       "id": "brincos-flor",
       "nome": "Brincos de flor dourados",
-      "categoria": "Moda",
+      "categoria": "Acessórios",
       "preco": 16.51,
       "precoVisto": "2026-12-22",
       "link": "https://onelink.shein.com/65/6c3ov93l8idg?ismg_ol=5zHoYPf5lAj_01_KOC-C",
@@ -64,7 +94,8 @@
       "destaque": false,
       "ranking": 4,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Camiseta e jeans com ele já viram produção."
     },
     {
       "id": "top-mocha",
@@ -77,7 +108,8 @@
       "destaque": false,
       "ranking": 5,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Fica por baixo do ombro de fora sem alça aparecendo."
     },
     {
       "id": "primer",
@@ -90,7 +122,8 @@
       "destaque": false,
       "ranking": 6,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "O primeiro passo da make, antes da base."
     },
     {
       "id": "esponja",
@@ -103,7 +136,8 @@
       "destaque": false,
       "ranking": 7,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pra espalhar a base sem marca de dedo."
     },
     {
       "id": "corretor",
@@ -116,7 +150,8 @@
       "destaque": false,
       "ranking": 10,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pêssego pra disfarçar o arroxeado da olheira."
     },
     {
       "id": "calca-jeans",
@@ -129,7 +164,8 @@
       "destaque": true,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Cintura alta e perna soltinha. Vai com tênis e com salto."
     },
     {
       "id": "biquini-amarelo",
@@ -142,7 +178,8 @@
       "destaque": true,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Sai da areia pro quiosque sem trocar de roupa: a saia já vem junto."
     },
     {
       "id": "maio-preto",
@@ -155,7 +192,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "O preto que resolve praia, piscina e short por cima."
     },
     {
       "id": "biquini-perolas",
@@ -168,7 +206,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pra foto de férias que dá vontade de postar."
     },
     {
       "id": "kit-sakura",
@@ -181,7 +220,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Presente pronto, já com cara de presente."
     },
     {
       "id": "vestido-fenda",
@@ -194,7 +234,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pra noite em que você quer chegar chegando."
     },
     {
       "id": "sutia-frente",
@@ -207,7 +248,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Fecha na frente: você coloca sem pedir ajuda."
     },
     {
       "id": "fixador",
@@ -220,7 +262,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "O último passo, pra make que você caprichou."
     },
     {
       "id": "top-rosas",
@@ -233,7 +276,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "A flor no ombro faz a produção inteira."
     },
     {
       "id": "vestido-franzido",
@@ -246,7 +290,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Uma peça só e você tá pronta. Pra casamento, jantar ou aquela foto na viagem."
     },
     {
       "id": "vestido-verao",
@@ -259,7 +304,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Azul com bordado, pra festa de dia."
     },
     {
       "id": "bermuda-jeans",
@@ -272,11 +318,12 @@
       "destaque": true,
       "ranking": 0,
       "selo": "Entrega local Brasil",
-      "ativo": true
+      "ativo": true,
+      "frase": "Arrumada pro trabalho, fresca pro calor. Vem com o cinto."
     },
     {
       "id": "calca-inawly",
-      "nome": "Calça lisa elegante de verão",
+      "nome": "Short preto liso, cintura alta",
       "categoria": "Moda",
       "preco": 60.99,
       "precoVisto": "2026-12-22",
@@ -285,7 +332,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Preto básico que combina com a gaveta toda."
     },
     {
       "id": "biquini-halter",
@@ -298,7 +346,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Cor forte e amarração no pescoço."
     },
     {
       "id": "saia-praia",
@@ -311,7 +360,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Joga por cima do biquíni e vai almoçar."
     },
     {
       "id": "camiseta-assimetrica",
@@ -324,11 +374,12 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Preta, ombro de fora e renda na barra. Com jeans já resolve."
     },
     {
       "id": "short-jeans",
-      "nome": "Mini short jeans",
+      "nome": "Mini short claro de verão",
       "categoria": "Moda",
       "preco": 100.83,
       "precoVisto": "2026-12-22",
@@ -337,7 +388,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Claro, curto e fácil de combinar no verão."
     },
     {
       "id": "blush",
@@ -350,7 +402,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Cor de saúde pra cara de segunda-feira."
     },
     {
       "id": "lapis-labial",
@@ -363,7 +416,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Contorno café pra usar sozinho ou com gloss."
     },
     {
       "id": "curvador",
@@ -376,7 +430,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Usa antes do rímel. Baratinho e cabe na necessaire."
     },
     {
       "id": "mascara-fino",
@@ -389,7 +444,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Pro dia de cuidar do cabelo em casa."
     },
     {
       "id": "suporte-celular",
@@ -402,7 +458,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Chega de celular no chão carregando."
     },
     {
       "id": "capa-cadeira",
@@ -415,7 +472,8 @@
       "destaque": false,
       "ranking": 0,
       "selo": "",
-      "ativo": true
+      "ativo": true,
+      "frase": "Cadeira manchada? Veste e muda a cara da sala."
     },
     {
       "id": "vestido-glamine",
@@ -427,6 +485,325 @@
       "foto": "",
       "destaque": false,
       "ativo": false
+    },
+    {
+      "id": "bolsa-preta",
+      "nome": "Bolsa de ombro preta com fivelas",
+      "categoria": "Acessórios",
+      "preco": 53.52,
+      "precoVisto": "2026-12-22",
+      "link": "https://onelink.shein.com/65/6c3rgt5cbuod?ismg_ol=5mqpD6N2tC9_01_KOC-C",
+      "foto": "fotos/bolsa-preta.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "",
+      "ativo": true,
+      "frase": "Fivela, pregas e alça curta. Muda a cara do look básico."
+    },
+    {
+      "id": "tacas",
+      "nome": "Jogo de taças de vidro bico de jaca, 340 ml",
+      "categoria": "Casa",
+      "preco": 18.89,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/7Ag6yOtO7e",
+      "foto": "fotos/tacas.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "20 mil+ vendidos",
+      "ativo": true,
+      "frase": "A mesa da ceia já fica pronta. O preço muda com a quantidade de taças."
+    },
+    {
+      "id": "jogo-lencol",
+      "nome": "Jogo de lençol de toque acetinado",
+      "categoria": "Casa",
+      "preco": 15.89,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/1LiK1gtGHR",
+      "foto": "fotos/jogo-lencol.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "300 mil+ vendidos",
+      "ativo": true,
+      "frase": "Do solteiro ao king. O preço muda com o tamanho, confere o seu."
+    },
+    {
+      "id": "fatiador",
+      "nome": "Fatiador de legumes com lâminas trocáveis",
+      "categoria": "Casa",
+      "preco": 36.99,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/5LESn24lcr",
+      "foto": "fotos/fatiador.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "10 mil+ vendidos",
+      "ativo": true,
+      "frase": "Salada picada sem sujar meia cozinha."
+    },
+    {
+      "id": "caixa-joias",
+      "nome": "Porta-joias de viagem com duas camadas",
+      "categoria": "Casa",
+      "preco": 11.88,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/6L6zysehBv",
+      "foto": "fotos/caixa-joias.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "10 mil+ vendidos",
+      "ativo": true,
+      "frase": "Brinco solto na bolsa, nunca mais."
+    },
+    {
+      "id": "conjunto-cropped",
+      "nome": "Conjunto cropped e short-saia com fivela",
+      "categoria": "Moda",
+      "preco": 63.0,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/3qPf0HEX8k",
+      "foto": "fotos/conjunto-cropped.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "8 mil+ vendidos",
+      "ativo": true,
+      "frase": "Já vem combinando, é só vestir."
+    },
+    {
+      "id": "short-listrado",
+      "nome": "Short listrado de cintura alta com cinto",
+      "categoria": "Moda",
+      "preco": 26.99,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/1gLAQHWKSp",
+      "foto": "fotos/short-listrado.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "8 mil+ vendidos",
+      "ativo": true,
+      "frase": "Fresquinho, com bolso e cinto."
+    },
+    {
+      "id": "vestido-nina",
+      "nome": "Vestido preto de gola alta com recorte e fenda",
+      "categoria": "Moda",
+      "preco": 32.98,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/907l9l8wtf",
+      "foto": "fotos/vestido-nina.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "8 mil+ vendidos",
+      "ativo": true,
+      "frase": "O pretinho que resolve o jantar de última hora."
+    },
+    {
+      "id": "kit-calcinhas",
+      "nome": "Kit com 5 calcinhas de cintura alta",
+      "categoria": "Moda",
+      "preco": 39.99,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/2BHR1CdIGu",
+      "foto": "fotos/kit-calcinhas.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "6 mil+ vendidos",
+      "ativo": true,
+      "frase": "Cinco cores, pala dupla na barriga."
+    },
+    {
+      "id": "regata-forrada",
+      "nome": "Regata forrada de decote quadrado",
+      "categoria": "Moda",
+      "preco": 26.12,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/3VmobfKcAn",
+      "foto": "fotos/regata-forrada.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "1 mil+ vendidos",
+      "ativo": true,
+      "frase": "Forrada, vai com jeans e com alfaiataria."
+    },
+    {
+      "id": "biquini-pink",
+      "nome": "Biquíni pink com calcinha de cintura alta",
+      "categoria": "Praia",
+      "preco": 36.96,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/1gLAQJnBlV",
+      "foto": "fotos/biquini-pink.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "4 mil+ vendidos",
+      "ativo": true,
+      "frase": "Cor de verão, com bojo e forro."
+    },
+    {
+      "id": "adesivo-unhas",
+      "nome": "Adesivos de unha metalizados, pétalas douradas",
+      "categoria": "Beleza",
+      "preco": 17.0,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/2gDhc9Iumu",
+      "foto": "fotos/adesivo-unhas.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "5 mil+ vendidos",
+      "ativo": true,
+      "frase": "Unha decorada em casa, sem saber desenhar."
+    },
+    {
+      "id": "churrasqueira",
+      "nome": "Churrasqueira elétrica de bancada",
+      "categoria": "Casa",
+      "preco": 89.9,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/qm3QlqhEj",
+      "foto": "fotos/churrasqueira.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "2 mil+ vendidos",
+      "ativo": true,
+      "frase": "Churrasco em apartamento, direto na bancada."
+    },
+    {
+      "id": "potes-vidro",
+      "nome": "Potes herméticos de vidro, 370 ml",
+      "categoria": "Casa",
+      "preco": 28.9,
+      "precoVisto": "2026-12-22",
+      "link": "https://s.shopee.com.br/4VfLnWgs3w",
+      "foto": "fotos/potes-vidro.jpg",
+      "destaque": false,
+      "ranking": 0,
+      "selo": "",
+      "ativo": true,
+      "frase": "Marmita da semana organizada na geladeira."
     }
+  ],
+  "necessidades": [
+    {
+      "pergunta": "Vestido sem alça e o sutiã aparecendo?",
+      "resposta": "O adesivo de silicone gruda e some por baixo da roupa.",
+      "id": "adesivo-silicone"
+    },
+    {
+      "pergunta": "Praia marcada e nada pra usar por cima?",
+      "resposta": "Esse biquíni já vem com a saia combinando.",
+      "id": "biquini-amarelo"
+    },
+    {
+      "pergunta": "Calor e roupa de trabalho não combinam?",
+      "resposta": "Bermuda de alfaiataria com cinto. O anúncio diz entrega local no Brasil.",
+      "id": "bermuda-jeans"
+    },
+    {
+      "pergunta": "Cinco minutos pra sair e cara de sono?",
+      "resposta": "Rímel primeiro. É o mais vendido da Shein na semana.",
+      "id": "rimel"
+    }
+  ],
+  "looks": [
+    {
+      "titulo": "Festa à noite",
+      "texto": "Vestido com fenda, brinco dourado e boca café.",
+      "itens": [
+        "vestido-fenda",
+        "brincos-flor",
+        "lapis-labial",
+        "adesivo-silicone"
+      ]
+    },
+    {
+      "titulo": "Jeans que sai de casa",
+      "texto": "Do almoço de sábado até o barzinho.",
+      "itens": [
+        "calca-jeans",
+        "camiseta-assimetrica",
+        "bolsa-preta",
+        "brincos-flor"
+      ]
+    },
+    {
+      "titulo": "Areia, sol e foto",
+      "texto": "Tudo em tom de areia, pra praia e pro pós-praia.",
+      "itens": [
+        "saia-praia",
+        "biquini-perolas",
+        "brincos-flor"
+      ]
+    }
+  ],
+  "epocas": [
+    {
+      "id": "natal",
+      "ate": "2026-12-25",
+      "frase": "Neste Natal, o presente também é seu",
+      "titulo": "O presente que você se dá",
+      "texto": "Mimos e looks de fim de ano. Se for pra presentear, confere o prazo do seu CEP na loja antes de fechar.",
+      "itens": [
+        "brincos-flor",
+        "kit-sakura",
+        "vestido-franzido",
+        "rimel",
+        "bermuda-jeans",
+        "vestido-verao",
+        "lapis-labial",
+        "top-rosas"
+      ]
+    },
+    {
+      "id": "reveillon",
+      "ate": "2027-01-01",
+      "frase": "Look da virada e mala da praia",
+      "titulo": "Pra virada, em tons claros",
+      "texto": "Branco, creme e dourado. Confere o prazo do seu CEP na loja antes de fechar.",
+      "itens": [
+        "vestido-fenda",
+        "saia-praia",
+        "brincos-flor",
+        "biquini-perolas",
+        "short-jeans",
+        "top-rosas"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "vestido-fenda",
+      "src": "fotos/video-vestido-fenda.mp4",
+      "capa": "fotos/capa-vestido-fenda.jpg"
+    },
+    {
+      "id": "calca-jeans",
+      "src": "fotos/video-calca-jeans.mp4",
+      "capa": "fotos/capa-calca-jeans.jpg"
+    },
+    {
+      "id": "biquini-amarelo",
+      "src": "fotos/video-biquini-amarelo.mp4",
+      "capa": "fotos/capa-biquini-amarelo.jpg"
+    },
+    {
+      "id": "rimel",
+      "src": "fotos/video-rimel.mp4",
+      "capa": "fotos/capa-rimel.jpg"
+    }
+  ],
+  "shopee": [
+    "tacas",
+    "jogo-lencol",
+    "fatiador",
+    "caixa-joias",
+    "conjunto-cropped",
+    "short-listrado",
+    "vestido-nina",
+    "kit-calcinhas",
+    "regata-forrada",
+    "biquini-pink",
+    "adesivo-unhas",
+    "churrasqueira"
   ]
 }
