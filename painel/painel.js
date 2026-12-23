@@ -1,8 +1,8 @@
 "use strict";
-/* Público: achados e página. Privado: marketing e vendas (repositório "-gestao"). */
+/* Público: achados, página e posts. Privado: vendas (repositório "-gestao"). */
 const TESTE = ["localhost", "127.0.0.1"].includes(location.hostname);
 const DONO = location.hostname.split(".")[0], SITE = location.pathname.split("/")[1], GESTAO = SITE + "-gestao";
-const ARQ = { dados: [SITE, "dados.json", "../dados.json"], marketing: [GESTAO, "marketing.json", "../../gestao/marketing.json"], vendas: [GESTAO, "vendas.json", "../../gestao/vendas.json"] };
+const ARQ = { dados: [SITE, "dados.json", "../dados.json"], marketing: [SITE, "robo/marketing.json", "../robo/marketing.json"], vendas: [GESTAO, "vendas.json", "../../gestao/vendas.json"] };
 const CATS = ["Moda", "Praia", "Beleza", "Casa"], FORM = ["Foto", "Carrossel", "Reel", "Stories"];
 const $ = id => document.getElementById(id), D = {}, SHA = {};
 const real = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

@@ -1,0 +1,76 @@
+{
+  "posts": [
+    {
+      "id": "p-brincos-flor",
+      "data": "2026-12-23T12:00",
+      "formato": "Foto",
+      "tema": "Brincos de flor",
+      "legenda": "Brinco de flor dourado, leve no preço: R$ 16,51 hoje. Tá em 4º nos mais vendidos da Shein na semana. Usaria no dia a dia ou só em festa? Link na bio. #publi #achadinhos #shein #brincos",
+      "midia": [
+        "fotos/post-brincos-flor.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-calca-jeans",
+      "data": "2026-12-23T19:00",
+      "formato": "Foto",
+      "tema": "Calça jeans",
+      "legenda": "Essa calça foi o achado mais clicado por aqui. Azul médio, cintura alta, soltinha na perna. R$ 204,95 hoje. Com tênis ou com salto? Link na bio. #publi #achadinhos #shein #jeans",
+      "midia": [
+        "fotos/post-calca-jeans.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-biquini-amarelo",
+      "data": "2026-12-26T12:00",
+      "formato": "Foto",
+      "tema": "Biquíni amarelo",
+      "legenda": "Biquíni amarelo que já vem com a saia de praia. São 3 peças, combinando. Pra piscina ou pra praia? Link na bio, confere o prazo de entrega antes de comprar. #publi #achadinhos #shein #modapraia",
+      "midia": [
+        "fotos/post-biquini-amarelo.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-adesivo-silicone",
+      "data": "2026-12-26T19:00",
+      "formato": "Foto",
+      "tema": "Adesivo de silicone",
+      "legenda": "Pra vestido sem alça ou de costas de fora: adesivo de silicone, em 2º nos mais vendidos da Shein na semana passada. Manda pra amiga que tem festa. Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/post-adesivo-silicone.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-rimel",
+      "data": "2026-12-27T12:00",
+      "formato": "Foto",
+      "tema": "Rímel SHEGLAM",
+      "legenda": "O rímel Lashlighter da SHEGLAM ficou em 1º nos mais vendidos da Shein de 14 a 20/12. Já testou? Me conta. Link na bio. #publi #achadinhos #shein #maquiagem",
+      "midia": [
+        "fotos/post-rimel.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-bermuda-jeans",
+      "data": "2026-12-28T12:00",
+      "formato": "Foto",
+      "tema": "Bermuda jeans",
+      "legenda": "Bermuda jeans de alfaiataria, já com cinto. O anúncio diz entrega local no Brasil. Dá pra ir trabalhar e pra passear. Link na bio. #publi #achadinhos #shein #modafeminina",
+      "midia": [
+        "fotos/post-bermuda-jeans.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    }
+  ]
+}
