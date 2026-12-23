@@ -172,7 +172,7 @@ def marketing(D):
     esperando = sum(p["status"] == "rascunho" and bool(p.get("auto")) for p in posts); feitos, avisos = 0, []
     vagas = [f"{(t + timedelta(days=d)).date()}T{h}" for d in range(1, 8) for h in ("12", "19") if f"{(t + timedelta(days=d)).date()}T{h}" not in ocupados]
     for a, vaga in zip(bons, vagas):
-        if esperando + feitos >= 4: break
+        if esperando + feitos >= 6: break
         f = "Reel" if feitos % 2 else "Foto"; base = f"fotos/auto/{a['id']}-{vaga[:10]}"
         try: arq, capa = criativo(a, f, base)
         except Exception as e: avisos.append(f"{a['nome']}: {str(e)[:120]}"); continue
