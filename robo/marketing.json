@@ -27,13 +27,13 @@
     {
       "id": "p-kit-sakura",
       "data": "2026-12-24T11:00",
-      "formato": "Foto",
+      "formato": "Reel",
       "tema": "Kit Sakura",
       "legenda": "Já comprou presente pra todo mundo e esqueceu de você? Kit Sakura de skincare, R$ 93,92 no dia 22/12. Confere o prazo do seu CEP antes de fechar. Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/arte-kit-sakura.jpg"
       ],
-      "status": "rascunho",
+      "status": "publicado",
       "erro": ""
     },
     {
@@ -105,17 +105,29 @@
       "midia": [
         "fotos/reel-garimpo-shein.mp4"
       ],
-      "status": "rascunho",
+      "status": "publicado",
       "erro": ""
     },
     {
       "id": "p-garimpo-shopee",
       "data": "2026-12-23T19:00",
       "formato": "Reel",
-      "tema": "Garimpo da Shopee, narrado (trocar antes o link da bio pelo site)",
+      "tema": "Garimpo da Shopee, narrado",
       "legenda": "Taça, fatiador, porta-joias e short. Quatro achados que estão saindo muito na Shopee, preços do dia 22/12. Qual você levava? Link na bio. #publi #achadinhos #shopee",
       "midia": [
         "fotos/reel-garimpo-shopee.mp4"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-comercial-lojinha",
+      "data": "2026-12-23T12:00",
+      "formato": "Reel",
+      "tema": "Comercial da lojinha",
+      "legenda": "Para tudo! Achados da Shein e da Shopee num lugar só, e tem coisa por menos de R$ 25. O último do vídeo passou de 300 mil vendidos. Preços do dia 22/12. Qual você levava? Link na bio. #publi #achadinhos #shein #shopee",
+      "midia": [
+        "fotos/reel-comercial-lojinha.mp4"
       ],
       "status": "rascunho",
       "erro": ""
