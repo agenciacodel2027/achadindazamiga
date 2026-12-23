@@ -5,9 +5,11 @@ import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.reque
 from datetime import datetime, timedelta, timezone
 
 ARQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "marketing.json")
-API = "https://graph.instagram.com/v23.0/"
+API = "https://graph.instagram.com/v27.0/"
 BR = timezone(timedelta(hours=-3))
-TOKEN, CONTA, SITE = (os.environ.get(k, "").strip() for k in ("IG_TOKEN", "IG_USER_ID", "SITE_URL"))
+TOKEN, SITE = (os.environ.get(k, "").strip() for k in ("IG_TOKEN", "SITE_URL"))
+PERFIL = "achadindazamiga"  # trava: o robô só posta nesta conta
+CONTA = ""
 
 
 def api(caminho, metodo="GET", **p):
@@ -24,6 +26,31 @@ def api(caminho, metodo="GET", **p):
         except Exception:
             msg = "erro %s" % e.code
         raise RuntimeError("Instagram: " + msg)
+
+
+def conectar():
+    """Descobre o número da conta pela chave e recusa qualquer outro perfil."""
+    global CONTA
+    eu = api("me", fields="user_id,username")
+    eu = eu["data"][0] if isinstance(eu.get("data"), list) else eu
+    if eu.get("username") != PERFIL:
+        raise RuntimeError("a chave é de outra conta (@%s)" % eu.get("username"))
+    CONTA = str(eu["user_id"])
+
+
+def renovar():
+    """Renova a chave por mais 60 dias. Nunca mostra a chave no registro."""
+    q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": TOKEN})
+    try:
+        with urllib.request.urlopen("https://graph.instagram.com/refresh_access_token?" + q, timeout=60) as r:
+            novo = json.load(r)
+    except urllib.error.HTTPError as e:
+        print("Chave não renovada agora (erro %s). Normal nas primeiras 24 horas." % e.code)
+        return
+    print("Chave válida por mais", int(novo["expires_in"]) // 86400, "dias")
+    if novo["access_token"] != TOKEN:
+        print("::add-mask::" + novo["access_token"])
+        print("::warning::O Instagram gerou uma chave nova. Troque o IG_TOKEN antes de a atual vencer.")
 
 
 def url(m):
@@ -63,12 +90,13 @@ def criar(p):
         raise RuntimeError("o Instagram demorou demais para preparar o arquivo")
 
     f, m = p["formato"], p["midia"]
+    ia = {} if p.get("ia") is False else {"is_ai_generated": "true"}  # rótulo de IA ligado por padrão
     if f == "Carrossel":
         filhos = [esperar(um(x, is_carousel_item="true", **({"media_type": "VIDEO"} if x.lower().endswith(".mp4") else {}))) for x in m]
-        return esperar(api(CONTA + "/media", "POST", media_type="CAROUSEL", children=",".join(filhos), caption=p["legenda"])["id"])
+        return esperar(api(CONTA + "/media", "POST", media_type="CAROUSEL", children=",".join(filhos), caption=p["legenda"], **ia)["id"])
     if f == "Stories":
-        return esperar(um(m[0], media_type="STORIES"))
-    return esperar(um(m[0], caption=p["legenda"], **({"media_type": "REELS"} if f == "Reel" else {})))
+        return esperar(um(m[0], media_type="STORIES", **ia))
+    return esperar(um(m[0], caption=p["legenda"], **ia, **({"media_type": "REELS"} if f == "Reel" else {})))
 
 
 def gravar(d, msg):
@@ -99,8 +127,12 @@ def rodar(agora, simular):
         return 0
     if erro:
         p.update(status="erro", erro=erro); gravar(d, "Robo: post com problema"); return 0
-    if not (TOKEN and CONTA and SITE):
-        print("Faltam os segredos IG_TOKEN, IG_USER_ID ou SITE_URL. Nada foi postado."); return 0
+    if not (TOKEN and SITE):
+        print("Falta o segredo IG_TOKEN. Nada foi postado."); return 0
+    try:
+        conectar()
+    except Exception as e:  # chave com problema: a fila fica como está
+        print("::error::Instagram não conectou:", e); return 1
     p.update(status="publicando", erro=""); gravar(d, "Robo: publicando")
     try:
         pronto = criar(p)
@@ -111,9 +143,22 @@ def rodar(agora, simular):
         p["status"] = "publicado"
     except Exception as e:  # pode ter saído: fica "publicando" para conferir
         p["erro"] = str(e)
+    if p["status"] == "publicado" and p.get("ia") is not False:
+        try:
+            if not api(p["ig"], fields="is_ai_generated").get("is_ai_generated"):
+                p["erro"] = "saiu sem o rótulo de IA: ligar no app"
+        except Exception:
+            p["erro"] = "conferir o rótulo de IA no app"
     gravar(d, "Robo: " + p["status"])
     return 0 if p["status"] == "publicado" else 1
 
 
 if __name__ == "__main__":
+    if "--testar" in sys.argv:  # confere a ligação sem postar nada
+        if not TOKEN:
+            sys.exit("Falta o segredo IG_TOKEN.")
+        conectar(); renovar()
+        uso = api(CONTA + "/content_publishing_limit", fields="quota_usage")
+        print("LIGADO em @%s, com permissão de postar. Nada foi publicado." % PERFIL, uso.get("data"))
+        sys.exit(0)
     sys.exit(rodar(datetime.now(BR), "--simular" in sys.argv))
