@@ -131,6 +131,18 @@
       ],
       "status": "publicado",
       "erro": ""
+    },
+    {
+      "id": "p-comercial-site",
+      "data": "2026-12-23T00:30",
+      "formato": "Reel",
+      "tema": "Comercial do site com jingle",
+      "legenda": "Cansada de caçar oferta? Os achados da Shein e da Shopee ficam num lugar só, com preço e link direto. Tem 19 até R$ 30. Entra pelo link da bio e aproveita pra entrar no nosso grupo de ofertas. Preços do dia 22/12. #publi #achadinhos #shein #shopee",
+      "midia": [
+        "fotos/reel-comercial-site.mp4"
+      ],
+      "status": "publicado",
+      "erro": ""
     }
   ]
 }
