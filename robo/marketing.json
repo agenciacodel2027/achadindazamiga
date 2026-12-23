@@ -201,6 +201,35 @@
       "capa": "fotos/auto/biquini-pink-2026-12-25-capa.jpg",
       "status": "rascunho",
       "erro": ""
+    },
+    {
+      "id": "auto-tacas-2026-12-27",
+      "auto": true,
+      "produto": "tacas",
+      "data": "2026-12-27T19:00",
+      "formato": "Foto",
+      "tema": "Jogo de taças de vidro bico de jaca, 340 ml",
+      "legenda": "Sua casa pediu isso. Jogo de taças de vidro bico de jaca, 340 ml. A mesa da ceia já fica pronta. O preço muda com a quantidade de taças. Na Shopee, 20 mil+ vendidos. R$ 18,89 no dia 23/12, e o preço pode mudar. Ficaria na sua casa ou é presente? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/tacas-2026-12-27.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-regata-forrada-2026-12-28",
+      "auto": true,
+      "produto": "regata-forrada",
+      "data": "2026-12-28T19:00",
+      "formato": "Reel",
+      "tema": "Regata forrada de decote quadrado",
+      "legenda": "Vestiu, tá pronta. Regata forrada de decote quadrado. Forrada, vai com jeans e com alfaiataria. Na Shopee, 1 mil+ vendidos. R$ 26,12 no dia 23/12, e o preço pode mudar. Usaria no trabalho ou no passeio? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/regata-forrada-2026-12-28.mp4"
+      ],
+      "capa": "fotos/auto/regata-forrada-2026-12-28-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
     }
   ]
 }
