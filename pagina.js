@@ -73,7 +73,7 @@ async function abrir() {
   if (c.vendedora) $("vendedora").src = c.vendedora; else $("cena").hidden = true;
   // Abertura: cada cena do vídeo mostra a fala e a peça dela
   const v = porId[c.vendedoraVeste], ab = c.abertura || {}, cenas = (ab.cenas || []).filter(x => porId[x.id]);
-  const vestir = (a, fala) => { $("veste").hidden = false; $("veste").replaceChildren(a.nome, h("b", { textContent: preco(a) }), "Ver a peça"); $("veste").onclick = () => abrirProduto(a.id); $("balao").hidden = !fala; $("balao").textContent = fala || ""; };
+  const vestir = (a, fala) => { $("veste").hidden = false; $("veste").replaceChildren(h("b", { textContent: preco(a) }), "Ver a peça"); $("veste").setAttribute("aria-label", "Ver a peça: " + a.nome); $("veste").onclick = () => abrirProduto(a.id); $("balao").hidden = !fala; $("balao").textContent = fala || ""; };
   if (cenas.length) vestir(porId[cenas[0].id], cenas[0].fala); else if (v) vestir(v);
   if (ab.video && cenas.length) {
     const f = $("filme"), bp = $("pausa"); let atual = 0, parou = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,7 +97,7 @@ async function abrir() {
       const a = porId[x.id], v = h("video", { src: x.src, poster: x.capa || "", muted: true, loop: true, playsInline: true, preload: "none" }), b = h("button", { type: "button", className: "tela" }, v);
       b.setAttribute("aria-label", "Ligar ou desligar o som: " + a.nome);
       b.onclick = () => { const liga = v.muted; document.querySelectorAll("#listaVideos video").forEach(o => { o.muted = true; o.parentElement.dataset.som = ""; }); v.muted = !liga; if (liga) { v.currentTime = 0; b.dataset.som = "1"; contar("video-" + a.id); } v.play().catch(() => {}); };
-      olho.observe(v); return h("article", { className: "video" }, b, comprar(a));
+      olho.observe(v); return h("article", { className: "video" }, b, h("div", { className: "nome" }, a.nome, h("b", { textContent: preco(a) })), comprar(a));
     }));
   }
   const sp = (d.shopee || []).map(i => porId[i]).filter(Boolean); if (sp.length) { $("shopee").hidden = false; $("listaShopee").append(...sp.map(card)); }
