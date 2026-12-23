@@ -147,7 +147,7 @@ const dataBR = d => d ? d.split("-").reverse().slice(0, 2).join("/") : "";
 const produtoDe = p => D.dados.achados.find(a => a.id === p.produto);
 function duvidas(p) { // o que conferir antes de aprovar um post
   const a = produtoDe(p), l = [], f = falta(p); if (f) l.push(f);
-  if (!p.auto) l.push("Se aparece a vendedora de IA, poste pelo celular com o rótulo de IA ligado e toque em Já postei.");
+  if (!p.auto) l.push("Se aparece a vendedora de IA, o robô liga o rótulo de IA sozinho. Se postar pelo celular, ligue o rótulo e toque em Já postei.");
   if (!/#publi/i.test(p.legenda)) l.push("Falta #publi na legenda.");
   if (a) {
     if (!a.ativo) l.push("O produto está escondido no site.");

@@ -71,6 +71,11 @@ def problema(p, agora):
     return ""
 
 
+def tem_ia(p):
+    """Rótulo de IA ligado, menos nos posts dos robôs, que só usam foto de produto."""
+    return p.get("ia", not p.get("auto"))
+
+
 def quando(p):
     return datetime.fromisoformat(p["data"]).replace(tzinfo=BR)
 
@@ -90,7 +95,7 @@ def criar(p):
         raise RuntimeError("o Instagram demorou demais para preparar o arquivo")
 
     f, m = p["formato"], p["midia"]
-    ia = {} if p.get("ia") is False else {"is_ai_generated": "true"}  # rótulo de IA ligado por padrão
+    ia = {"is_ai_generated": "true"} if tem_ia(p) else {}
     if f == "Carrossel":
         filhos = [esperar(um(x, is_carousel_item="true", **({"media_type": "VIDEO"} if x.lower().endswith(".mp4") else {}))) for x in m]
         return esperar(api(CONTA + "/media", "POST", media_type="CAROUSEL", children=",".join(filhos), caption=p["legenda"], **ia)["id"])
@@ -143,7 +148,7 @@ def rodar(agora, simular):
         p["status"] = "publicado"
     except Exception as e:  # pode ter saído: fica "publicando" para conferir
         p["erro"] = str(e)
-    if p["status"] == "publicado" and p.get("ia") is not False:
+    if p["status"] == "publicado" and tem_ia(p):
         try:
             if not api(p["ig"], fields="is_ai_generated").get("is_ai_generated"):
                 p["erro"] = "saiu sem o rótulo de IA: ligar no app"
