@@ -1,0 +1,18 @@
+:root{--coral:#ff4f64;--vinho:#5b1030;--creme:#fbe38e;--linha:#ecd6d0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff8f3;color:#3d0820;font:16px/1.45 system-ui,sans-serif;padding-bottom:84px}
+header{display:flex;align-items:center;gap:10px;background:var(--coral);padding:10px 16px}header button{margin-left:auto}
+#teste{margin:0;background:var(--creme);padding:8px 16px;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:18px 16px}h2{margin:0 0 12px}h3{margin:0 0 4px;font-size:1rem}
+button,.bt{font:600 .95rem system-ui,sans-serif;border:1px solid var(--vinho);background:#fff;color:var(--vinho);border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--vinho);color:#fff}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#abas{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linha);display:flex}
+#abas button{flex:1;border:0;border-radius:0;padding:16px 2px;font-size:.85rem}#abas button[aria-current=page]{background:var(--creme)}
+label{display:block;font-weight:600;margin:12px 0}label.c{display:flex;gap:8px;align-items:center}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:10px;border:1px solid #b98c93;border-radius:8px;background:#fff;color:inherit}textarea{min-height:130px}
+.item{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px;margin:10px 0}.item p{margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.l{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.s{font-size:.85rem}
+.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.n .item{margin:0}.n b{display:block;font-size:1.5rem}
+.tag{background:var(--creme);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:700}.tag.erro{background:var(--coral)}
+#recado{position:fixed;left:16px;right:16px;bottom:76px;max-width:520px;margin:auto;background:var(--vinho);color:#fff;border-radius:10px;padding:12px 16px}#recado:empty{display:none}

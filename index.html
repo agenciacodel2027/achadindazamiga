@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achadin dazamiga | Achadinhos de moda, casa e beleza</title>
+<meta name="description" content="Achadinhos da Shein garimpados pela Achadin dazamiga: moda, praia, beleza e casa, com link direto.">
+<meta name="theme-color" content="#ff4f64">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="fala">
+    <h1 id="nome">Achadin dazamiga</h1>
+    <p id="frase"></p>
+    <p class="convite">Separei os achados em alta na Shein. Escolhe o seu e compra direto lá.</p>
+    <a class="botao claro" href="#achados">Ver os achados</a>
+    <a class="lojinha" id="lojinha" target="_blank" rel="sponsored noopener">Abrir a lojinha completa</a>
+    <p class="aviso">Publicidade: ganho comissão quando você compra pelos meus links.</p>
+  </div>
+  <figure><img id="vendedora" alt="Vendedora virtual da Achadin, de camisa listrada e calça jeans" width="600" height="800"><figcaption>Vendedora virtual, criada com IA</figcaption></figure>
+</header>
+<section class="cupom" id="cupom" hidden>
+  <div><strong id="cupomTexto"></strong><span id="cupomRegra"></span></div>
+  <button id="copiar" type="button"></button>
+</section>
+<main>
+  <section id="top" hidden><h2>Mais vendidos</h2><p id="rankingTexto"></p><div id="trilho" class="trilho"></div></section>
+  <h2 id="achados">Todos os achados</h2>
+  <div class="busca"><input id="busca" type="search" placeholder="Buscar: vestido, rímel, biquíni" aria-label="Buscar achado">
+  <select id="ordem" aria-label="Ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
+  <nav id="filtros" aria-label="Categorias"></nav>
+  <div id="grade" class="grade" aria-live="polite"></div>
+</main>
+<footer>
+  <a id="insta" target="_blank" rel="noopener">Seguir no Instagram</a>
+  <p>Preço e estoque mudam a qualquer hora. Vale o que aparecer na Shein. A compra, a entrega e a troca são feitas pela Shein. Esta página não é o site oficial da Shein.</p>
+</footer>
+<script src="pagina.js"></script>
+</body>
+</html>
