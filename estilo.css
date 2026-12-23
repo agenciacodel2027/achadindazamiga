@@ -107,3 +107,5 @@ dialog[open]{animation:sobe .28s cubic-bezier(.2,.8,.2,1)}@keyframes sobe{from{t
 .som{position:absolute;right:12px;top:44px;border:0;border-radius:99px;background:var(--creme);color:var(--fundo);font:800 1.05rem/1 var(--t);padding:13px 18px 10px;box-shadow:0 6px 20px #3d082044}
 .etiqueta::before{display:none}
 .faixa.rosa{background:#ffd3cb}.faixa.rosa .card{border:0}
+.entrar{display:inline-block;margin:12px 0 0 14px;color:var(--fundo);font:800 1.1rem var(--t);padding:8px 0}
+.grupo{background:var(--coral);color:var(--fundo);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:36px var(--lado) 0}.grupo>div{padding-bottom:36px}.grupo h2{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1;font-weight:800;color:#fff3c4;-webkit-text-stroke:.1em var(--vinho);paint-order:stroke fill}.grupo p{margin:10px 0 16px;font-weight:600}

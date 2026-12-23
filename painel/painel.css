@@ -22,3 +22,5 @@ main h2{font-size:1.3rem;margin-top:22px}main>h2:first-child,.topo h2{margin:0}.
 .linha{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font-weight:400}.linha img{width:60px;height:80px;object-fit:cover;border-radius:8px;flex:none}.linha b{display:block}.linha>div{flex:1;min-width:0}.linha input{width:110px;margin:0}
 button.item{color:#3d0820;border-color:var(--linha)}.arte{display:block;margin-top:8px}.arte img,.arte video{max-height:260px;max-width:100%;border-radius:10px;display:block}
 details{margin:14px 0}summary{font-weight:700;padding:8px 0;cursor:pointer}
+.barra{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}.barra b{font-size:1rem}.barra progress{grid-column:1/-1;width:100%;height:10px;accent-color:var(--vinho)}.topo select{width:auto;margin:0}
+#abas button{padding:16px 0;font-size:clamp(.68rem,3vw,.85rem)}

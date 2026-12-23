@@ -124,13 +124,29 @@ function conferir(a) { // preço e link sem sair da tela
   return h("div", { className: "item linha" }, a.foto && h("img", { src: caminho(a.foto), alt: "", loading: "lazy" }), h("div", {}, h("h3", { textContent: a.nome }), h("div", { className: "l" }, a.link && h("a", { className: "bt", href: a.link, target: "_blank", rel: "noopener", textContent: "Abrir na loja" }), v,
     bt("Salvar preço", () => { const n = Number(v.value); if (!n) throw new Error("Escreva o preço."); return mudar("dados", d => Object.assign(d.achados.find(x => x.id === a.id), { preco: n, precoVisto: hoje() })); }, 1), bt("Esgotou", () => mudar("dados", d => d.achados.find(x => x.id === a.id).ativo = false)))));
 }
-let procura = "";
+let procura = "", periodo = 30;
+/* Visitas e toques: contador público do GoatCounter, sem nome nem dado de quem visitou */
+async function medir(cod, desde) {
+  const um = async cam => {
+    const r = await fetch("https://" + cod + ".goatcounter.com/counter/" + encodeURIComponent(cam) + ".json" + (desde ? "?start=" + desde : ""));
+    if (r.status === 404) return 0; // ainda sem nenhuma contagem
+    if (r.status === 403) throw new Error("O GoatCounter bloqueou. Lá, em Settings, permita mostrar os contadores no site.");
+    if (!r.ok) throw new Error("O contador não respondeu (" + r.status + "). Tente daqui a pouco.");
+    return Number(String((await r.json()).count).replace(/\D/g, "")) || 0;
+  };
+  const visitas = await um("TOTAL"), grupo = await um("clique-grupo"), l = [], fila = [...D.dados.achados];
+  await Promise.all([0, 1, 2].map(async () => { for (let a; (a = fila.shift());) { const qtd = await um("clique-" + a.id); if (qtd) l.push({ nome: a.nome, qtd }); } }));
+  l.sort((a, b) => b.qtd - a.qtd);
+  return { visitas: await visitasDaPagina(um, visitas), grupo, cliques: l.reduce((s, x) => s + x.qtd, 0), produtos: l };
+}
+const visitasDaPagina = async (um, total) => await um("/" + SITE + "/") || total;
 const TELAS = {
   "Hoje"() {
     const vs = D.vendas.vendas.filter(v => v.data.startsWith(hoje().slice(0, 7)) && v.situacao !== "Cancelada"), fila = D.marketing.posts.filter(aberto).sort((a, b) => a.data.localeCompare(b.data)), pr = D.dados.achados.filter(velho), sem = D.dados.achados.filter(a => a.ativo && !a.link);
     return [h("div", { className: "mes" }, h("b", { textContent: real(vs.reduce((s, v) => s + v.comissao, 0)) }), "de comissão neste mês, em " + vs.length + (vs.length === 1 ? " venda" : " vendas")),
       h("div", { className: "atalhos" }, bt("Lançar venda", () => editarVenda(), 1), bt("Novo produto", () => editarAchado()), bt("Novo post", () => editarPost())),
       h("h2", { textContent: fila.length ? "Aprovar posts (" + fila.length + ")" : "Nenhum post esperando" }), ...fila.slice(0, 2).map(cardPost), fila.length > 2 && bt("Ver todos os posts", () => { aba = "Posts"; mostrar(); scrollTo(0, 0); }),
+      !D.dados.config.grupo && h("div", { className: "item" }, h("h3", { textContent: "Falta o link do grupo" }), h("p", { textContent: "Com ele, o site mostra o botão Entrar no grupo da lojinha." }), bt("Pôr o link do grupo", () => { aba = "Ajustes"; mostrar(); scrollTo(0, 0); })),
       sem.length && h("h2", { textContent: "Produtos sem link (" + sem.length + ")" }), ...sem.slice(0, 5).map(a => h("div", { className: "item" }, h("h3", { textContent: a.nome }), bt("Pôr o link", () => editarAchado(a)))),
       pr.length && h("h2", { textContent: "Conferir preço (" + pr.length + ")" }), ...pr.slice(0, 5).map(conferir)];
   },
@@ -143,12 +159,29 @@ const TELAS = {
   },
   "Posts": () => [h("div", { className: "topo" }, h("h2", { textContent: "Posts" }), bt("Novo post", () => editarPost(), 1)), h("p", { textContent: "Só sai o que você aprovar." }), ...[...D.marketing.posts].sort((a, b) => aberto(b) - aberto(a) || a.data.localeCompare(b.data)).map(cardPost)],
   "Vendas": () => [h("div", { className: "topo" }, h("h2", { textContent: "Vendas" }), bt("Lançar venda", () => editarVenda(), 1)), h("p", { textContent: "Copie os valores do painel de afiliada da loja." }), ...[...D.vendas.vendas].sort((a, b) => b.data.localeCompare(a.data)).map(v => h("div", { className: "item" }, h("span", { className: "tag", textContent: v.situacao }), h("h3", { textContent: v.achado }), h("p", { textContent: v.data.split("-").reverse().join("/") + "\nCompra " + real(v.valor) + ", comissão " + real(v.comissao) }), h("div", { className: "l" }, bt("Editar", () => editarVenda(v)), apagar("vendas", "vendas", v, "esta venda"))))],
+  "Resultados"() {
+    const desde = periodo ? new Date(Date.now() - 3 * 36e5 - (periodo - 1) * 864e5).toISOString().slice(0, 10) : "", vs = D.vendas.vendas.filter(v => v.situacao !== "Cancelada" && v.data >= desde);
+    const soma = (l, k) => l.reduce((s, v) => s + (v[k] || 0), 0), achado = n => D.dados.achados.find(a => a.nome === n), loja = a => !a ? "Não sei" : /shopee\.com\.br/.test(a.link) ? "Shopee" : "Shein";
+    const junta = f => Object.values(vs.reduce((m, v) => { const k = f(v); (m[k] ||= { nome: k, qtd: 0, comissao: 0 }).qtd++; m[k].comissao += v.comissao || 0; return m; }, {})).sort((a, b) => b.qtd - a.qtd || b.comissao - a.comissao);
+    const num = (t, n) => h("div", { className: "item" }, h("b", { textContent: n }), t), barras = (l, vazio) => l.length ? h("div", { className: "item" }, ...l.slice(0, 10).map(x => h("div", { className: "barra" }, h("span", { textContent: x.nome }), h("b", { textContent: x.texto ?? x.qtd }), h("progress", { max: Math.max(1, l[0].qtd), value: x.qtd })))) : h("p", { textContent: vazio });
+    const sel = h("select", { onchange: () => { periodo = Number(sel.value); mostrar(); } }, ...[[1, "Hoje"], [7, "Últimos 7 dias"], [30, "Últimos 30 dias"], [0, "Desde o começo"]].map(([v, t]) => h("option", { value: v, textContent: t }))); sel.value = periodo; sel.setAttribute("aria-label", "Período");
+    const visitas = h("div"), cod = D.dados.config.contador;
+    if (/^[a-z0-9-]+$/.test(cod || "")) {
+      visitas.append(h("p", { textContent: "Buscando visitas e cliques..." }));
+      medir(cod, desde).then(r => visitas.replaceChildren(h("div", { className: "n" }, num("visitas no site", r.visitas), num("toques para comprar", r.cliques), num("toques no grupo", r.grupo), num("vendas a cada 100 toques", r.cliques ? (vs.length / r.cliques * 100).toFixed(1).replace(".", ",") : "0")), h("h2", { textContent: "Mais clicados" }), barras(r.produtos, "Nenhum toque nesse período.")))
+        .catch(e => visitas.replaceChildren(h("p", { textContent: e.message })));
+    } else visitas.append(h("div", { className: "item" }, h("h3", { textContent: "Ligue o contador de visitas" }), h("p", { textContent: "1. Crie a conta grátis no GoatCounter e escolha um código.\n2. Lá, em Settings, marque a opção que permite mostrar os contadores no site.\n3. Cole o código em Ajustes, Mais opções." }), h("div", { className: "l" }, h("a", { className: "bt", href: "https://www.goatcounter.com/signup", target: "_blank", rel: "noopener", textContent: "Criar conta" }), bt("Ir para Ajustes", () => { aba = "Ajustes"; mostrar(); }))));
+    return [h("div", { className: "topo" }, h("h2", { textContent: "Resultados" }), sel), h("div", { className: "n" }, num("vendas", vs.length), num("comissão", real(soma(vs, "comissao"))), num("valor vendido", real(soma(vs, "valor")))), visitas,
+      h("h2", { textContent: "Mais vendidos" }), barras(junta(v => v.achado).map(x => ({ ...x, texto: x.qtd + " (" + real(x.comissao) + ")" })), "Nenhuma venda lançada nesse período."),
+      vs.length > 0 && h("h2", { textContent: "Por loja" }), vs.length > 0 && barras(junta(v => loja(achado(v.achado))).map(x => ({ ...x, texto: x.qtd + " (" + real(x.comissao) + ")" })), "")];
+  },
   "Ajustes"() {
     const k = D.dados.config, at = D.dados.achados.filter(a => a.ativo), porNome = n => (at.find(a => a.nome === n) || {}).id || "", nomeDe = i => (at.find(a => a.id === i) || {}).nome;
-    const c = { ct: campo("Cupom (vazio esconde)", "text", k.cupom.texto), cr: campo("Regra do cupom", "text", k.cupom.regra), cc: campo("Código do cupom", "text", k.cupom.codigo), es: campo("Peça estrela, a foto grande", "select", nomeDe(k.estrela), ["Nenhuma", ...at.map(a => a.nome)]), nome: campo("Nome da página", "text", k.nome), frase: campo("Frase de abertura fora das datas especiais", "text", k.frase), rt: campo("Texto dos mais vendidos", "text", k.rankingTexto), loja: campo("Link da lojinha na Shein", "url", k.lojinha), g: campo("Contador de cliques: código do GoatCounter", "text", k.contador) };
+    const c = { ct: campo("Cupom (vazio esconde)", "text", k.cupom.texto), cr: campo("Regra do cupom", "text", k.cupom.regra), cc: campo("Código do cupom", "text", k.cupom.codigo), gr: campo("Link do grupo da lojinha (vazio esconde)", "url", k.grupo), gt: campo("Convite do grupo", "text", k.grupoTexto), es: campo("Peça estrela, a foto grande", "select", nomeDe(k.estrela), ["Nenhuma", ...at.map(a => a.nome)]), nome: campo("Nome da página", "text", k.nome), frase: campo("Frase de abertura fora das datas especiais", "text", k.frase), rt: campo("Texto dos mais vendidos", "text", k.rankingTexto), loja: campo("Link da lojinha na Shein", "url", k.lojinha), g: campo("Contador de cliques: código do GoatCounter", "text", k.contador) };
     form("Ajustes", c, async () => {
       if (!https(c.loja.e.value.trim())) throw new Error("O link da lojinha precisa começar com https://");
-      await mudar("dados", d => Object.assign(d.config, { nome: c.nome.e.value.trim(), frase: c.frase.e.value.trim(), rankingTexto: c.rt.e.value.trim(), lojinha: c.loja.e.value.trim(), contador: c.g.e.value.trim(), estrela: porNome(c.es.e.value), cupom: { texto: c.ct.e.value.trim(), regra: c.cr.e.value.trim(), codigo: c.cc.e.value.trim() } }));
+      const gr = c.gr.e.value.trim(); if (gr && !https(gr)) throw new Error("O link do grupo precisa começar com https://");
+      await mudar("dados", d => Object.assign(d.config, { grupo: gr, grupoTexto: c.gt.e.value.trim(), nome: c.nome.e.value.trim(), frase: c.frase.e.value.trim(), rankingTexto: c.rt.e.value.trim(), lojinha: c.loja.e.value.trim(), contador: c.g.e.value.trim(), estrela: porNome(c.es.e.value), cupom: { texto: c.ct.e.value.trim(), regra: c.cr.e.value.trim(), codigo: c.cc.e.value.trim() } }));
     }, false, ["nome", "frase", "rt", "loja", "g"]);
   }
 };

@@ -56,6 +56,8 @@ async function abrir() {
   $("nome").textContent = c.nome; $("frase").textContent = c.frase;
   $("lojinha").href = loja; $("lojinha").onclick = () => contar("lojinha");
   $("insta").href = "https://www.instagram.com/" + encodeURIComponent(c.instagram) + "/";
+  const g = seguro(c.grupo);
+  if (g) { $("grupo").hidden = $("grupoTopo").hidden = false; $("grupoTexto").textContent = c.grupoTexto || "Entra que eu mando os achados do dia por lá."; for (const i of ["grupoLink", "grupoTopo"]) { $(i).href = g; $(i).onclick = () => contar("grupo"); } }
   // Tema de época: vale até a data "ate" (horário de Brasília) e troca ou some sozinho
   const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), t = (d.epocas || []).find(x => x.ate >= dia && (!x.de || x.de <= dia));
   if (t) {

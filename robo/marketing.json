@@ -5,7 +5,7 @@
       "data": "2026-12-23T12:00",
       "formato": "Foto",
       "tema": "Brincos de flor",
-      "legenda": "Camiseta branca, jeans e esse brinco. Pronto, já tá arrumada. R$ 16,51 no dia 22/12, e em 4º nos mais vendidos da Shein na semana de 14 a 20/12. Usaria no Natal? Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Camiseta branca, jeans e esse brinco. Pronto, já tá arrumada. R$ 16,51 no dia 22/12, e em 4º nos mais vendidos da Shein na semana de 14 a 20/12. Usaria no Natal? Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/arte-brincos-flor.jpg"
       ],
@@ -17,11 +17,11 @@
       "data": "2026-12-23T19:00",
       "formato": "Reel",
       "tema": "Calça jeans",
-      "legenda": "Essa foi a calça que vocês mais viram por aqui. Azul médio, cintura alta e soltinha na perna. R$ 204,95 no dia 22/12. Vai com tênis ou com salto? Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Essa foi a calça que vocês mais viram por aqui. Azul médio, cintura alta e soltinha na perna. R$ 204,95 no dia 22/12. Vai com tênis ou com salto? Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/reel-calca-jeans.mp4"
       ],
-      "status": "rascunho",
+      "status": "publicado",
       "erro": ""
     },
     {
@@ -29,7 +29,7 @@
       "data": "2026-12-24T11:00",
       "formato": "Foto",
       "tema": "Kit Sakura",
-      "legenda": "Já comprou presente pra todo mundo e esqueceu de você? Kit Sakura de skincare, R$ 93,92 no dia 22/12. Confere o prazo do seu CEP antes de fechar. Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Já comprou presente pra todo mundo e esqueceu de você? Kit Sakura de skincare, R$ 93,92 no dia 22/12. Confere o prazo do seu CEP antes de fechar. Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/arte-kit-sakura.jpg"
       ],
@@ -41,7 +41,7 @@
       "data": "2026-12-25T18:00",
       "formato": "Reel",
       "tema": "Vestido da virada",
-      "legenda": "Natal foi, agora é a virada. Vestido longo com fenda, em tom claro. Se for pra usar dia 31, olha primeiro o prazo do seu CEP. Você passa de branco ou de cor? Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Natal foi, agora é a virada. Vestido longo com fenda, em tom claro. Se for pra usar dia 31, olha primeiro o prazo do seu CEP. Você passa de branco ou de cor? Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/reel-vestido-fenda.mp4"
       ],
@@ -53,7 +53,7 @@
       "data": "2026-12-26T12:00",
       "formato": "Reel",
       "tema": "Biquíni amarelo",
-      "legenda": "Praia marcada? Esse biquíni já vem com a saia combinando. São 3 peças. Piscina ou mar? Link na bio, e confere o prazo de entrega antes. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Praia marcada? Esse biquíni já vem com a saia combinando. São 3 peças. Piscina ou mar? Link na bio, e confere o prazo de entrega antes. #publi #achadinhos #shein",
       "midia": [
         "fotos/reel-biquini-amarelo.mp4"
       ],
@@ -65,7 +65,7 @@
       "data": "2026-12-26T19:00",
       "formato": "Foto",
       "tema": "Adesivo de silicone",
-      "legenda": "Vestido sem alça e o sutiã aparecendo? Esse adesivo de silicone ficou em 2º nos mais vendidos da Shein de 14 a 20/12. Manda pra amiga que tem festa. Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Vestido sem alça e o sutiã aparecendo? Esse adesivo de silicone ficou em 2º nos mais vendidos da Shein de 14 a 20/12. Manda pra amiga que tem festa. Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/arte-adesivo-silicone.jpg"
       ],
@@ -77,7 +77,7 @@
       "data": "2026-12-27T12:00",
       "formato": "Reel",
       "tema": "Rímel SHEGLAM",
-      "legenda": "Cinco minutos pra sair? Começa pelo rímel. O Lashlighter ficou em 1º nos mais vendidos da Shein de 14 a 20/12. Você já testou? Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Cinco minutos pra sair? Começa pelo rímel. O Lashlighter ficou em 1º nos mais vendidos da Shein de 14 a 20/12. Você já testou? Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/reel-rimel.mp4"
       ],
@@ -89,9 +89,33 @@
       "data": "2026-12-28T12:00",
       "formato": "Foto",
       "tema": "Bermuda jeans",
-      "legenda": "Calor e trabalho no mesmo dia. Bermuda jeans de alfaiataria, já com o cinto. O anúncio diz entrega local no Brasil. Usaria pra trabalhar? Link na bio. Vendedora criada com IA. #publi #achadinhos #shein",
+      "legenda": "Calor e trabalho no mesmo dia. Bermuda jeans de alfaiataria, já com o cinto. O anúncio diz entrega local no Brasil. Usaria pra trabalhar? Link na bio. #publi #achadinhos #shein",
       "midia": [
         "fotos/arte-bermuda-jeans.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-garimpo-shein",
+      "data": "2026-12-23T12:00",
+      "formato": "Reel",
+      "tema": "Garimpo da Shein, narrado",
+      "legenda": "Quatro achados da Shein, todos até R$ 25 no dia 22/12. Rímel, adesivo de silicone, brinco e lápis labial. Qual você levava? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/reel-garimpo-shein.mp4"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "p-garimpo-shopee",
+      "data": "2026-12-23T19:00",
+      "formato": "Reel",
+      "tema": "Garimpo da Shopee, narrado (trocar antes o link da bio pelo site)",
+      "legenda": "Taça, fatiador, porta-joias e short. Quatro achados que estão saindo muito na Shopee, preços do dia 22/12. Qual você levava? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/reel-garimpo-shopee.mp4"
       ],
       "status": "rascunho",
       "erro": ""

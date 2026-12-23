@@ -12,7 +12,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <header class="barra">
@@ -21,11 +21,12 @@
 </header>
 <div class="luzes" id="luzes" aria-hidden="true" hidden></div>
 <section class="abre" id="inicio">
-  <figure id="cena"><img id="vendedora" alt="Vendedora virtual da Achadin mostrando os achados" width="720" height="900"><video id="filme" muted loop playsinline preload="metadata" aria-hidden="true" hidden></video><p id="balao" class="balao" hidden></p><button id="veste" class="etiqueta" type="button" hidden></button><button id="som" class="som" type="button" hidden>Ligar o som</button><button id="pausa" class="pausa" type="button" hidden>Pausar</button></figure>
+  <figure id="cena"><img id="vendedora" alt="Vendedora da Achadin mostrando os achados" width="720" height="900"><video id="filme" muted loop playsinline preload="metadata" aria-hidden="true" hidden></video><p id="balao" class="balao" hidden></p><button id="veste" class="etiqueta" type="button" hidden></button><button id="som" class="som" type="button" hidden>Ligar o som</button><button id="pausa" class="pausa" type="button" hidden>Pausar</button></figure>
   <div class="fala">
     <h1 id="frase"></h1>
     <p>Os mais vendidos da semana, looks prontos e achados até R$ 30. Escolheu, é só tocar e comprar na loja.</p>
     <a class="botao claro" href="#top">Ver os mais vendidos</a>
+    <a class="entrar" id="grupoTopo" target="_blank" rel="noopener" hidden>Entrar no grupo da lojinha</a>
     <p class="aviso">Publicidade: ganho comissão quando você compra pelos meus links.</p>
   </div>
   <div class="lado" id="lado"></div>
@@ -51,11 +52,12 @@
     <div id="grade" class="grade"></div>
   </section>
 </main>
+<section class="grupo" id="grupo" hidden><div><h2>Achado bom sai primeiro no grupo</h2><p id="grupoTexto"></p><a id="grupoLink" class="botao claro" target="_blank" rel="noopener">Entrar no grupo da lojinha</a></div><img class="pose" src="fotos/pose-risada.webp" alt="" loading="lazy"></section>
 <footer>
   <div><a id="lojinha" target="_blank" rel="sponsored noopener">Abrir a lojinha completa na Shein</a><a id="insta" target="_blank" rel="noopener">Seguir no Instagram</a></div>
-  <p>Preço e estoque mudam a qualquer hora. Vale o que aparecer na loja. A compra, a entrega e a troca são feitas pela loja de cada produto. Esta página não é o site oficial da Shein nem da Shopee. As imagens da vendedora são feitas com IA.</p>
+  <p>Preço e estoque mudam a qualquer hora. Vale o que aparecer na loja. A compra, a entrega e a troca são feitas pela loja de cada produto. Esta página não é o site oficial da Shein nem da Shopee.</p>
 </footer>
 <dialog id="produto" aria-labelledby="pNome"></dialog>
-<script src="pagina.js?v=2"></script>
+<script src="pagina.js?v=3"></script>
 </body>
 </html>

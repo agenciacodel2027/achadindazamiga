@@ -38,7 +38,9 @@
           "fala": "Escolheu? Toca e vê o preço"
         }
       ]
-    }
+    },
+    "grupo": "https://chat.whatsapp.com/JfnM1F1fqrZBilaOBzmmLT",
+    "grupoTexto": "Só as ofertas, sem conversa. Shein e Shopee com link direto."
   },
   "achados": [
     {
@@ -772,24 +774,34 @@
   ],
   "videos": [
     {
+      "id": "calca-jeans",
+      "src": "fotos/narrado-calca-jeans.mp4",
+      "capa": "fotos/capa-n-calca-jeans.jpg"
+    },
+    {
+      "id": "rimel",
+      "src": "fotos/narrado-garimpo-shein.mp4",
+      "capa": "fotos/capa-n-garimpo-shein.jpg"
+    },
+    {
+      "id": "kit-sakura",
+      "src": "fotos/narrado-kit-sakura.mp4",
+      "capa": "fotos/capa-n-kit-sakura.jpg"
+    },
+    {
+      "id": "tacas",
+      "src": "fotos/narrado-garimpo-shopee.mp4",
+      "capa": "fotos/capa-n-garimpo-shopee.jpg"
+    },
+    {
       "id": "vestido-fenda",
       "src": "fotos/video-vestido-fenda.mp4",
       "capa": "fotos/capa-vestido-fenda.jpg"
     },
     {
-      "id": "calca-jeans",
-      "src": "fotos/video-calca-jeans.mp4",
-      "capa": "fotos/capa-calca-jeans.jpg"
-    },
-    {
       "id": "biquini-amarelo",
       "src": "fotos/video-biquini-amarelo.mp4",
       "capa": "fotos/capa-biquini-amarelo.jpg"
-    },
-    {
-      "id": "rimel",
-      "src": "fotos/video-rimel.mp4",
-      "capa": "fotos/capa-rimel.jpg"
     }
   ],
   "shopee": [
