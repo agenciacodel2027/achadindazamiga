@@ -45,7 +45,7 @@
       "midia": [
         "fotos/reel-vestido-fenda.mp4"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -57,7 +57,7 @@
       "midia": [
         "fotos/reel-biquini-amarelo.mp4"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -69,7 +69,7 @@
       "midia": [
         "fotos/arte-adesivo-silicone.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -81,7 +81,7 @@
       "midia": [
         "fotos/reel-rimel.mp4"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -93,7 +93,7 @@
       "midia": [
         "fotos/arte-bermuda-jeans.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -110,14 +110,14 @@
     },
     {
       "id": "p-garimpo-shopee",
-      "data": "2026-12-23T19:00",
+      "data": "2026-12-29T12:00",
       "formato": "Reel",
       "tema": "Garimpo da Shopee, narrado",
       "legenda": "Taça, fatiador, porta-joias e short. Quatro achados que estão saindo muito na Shopee, preços do dia 22/12. Qual você levava? Link na bio. #publi #achadinhos #shopee",
       "midia": [
         "fotos/reel-garimpo-shopee.mp4"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -155,7 +155,7 @@
       "midia": [
         "fotos/auto/colcha-bouti-2026-12-24.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -170,7 +170,7 @@
         "fotos/auto/conjunto-cropped-2026-12-24.mp4"
       ],
       "capa": "fotos/auto/conjunto-cropped-2026-12-24-capa.jpg",
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -184,7 +184,7 @@
       "midia": [
         "fotos/auto/mascara-teia-2026-12-25.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -199,7 +199,7 @@
         "fotos/auto/biquini-pink-2026-12-25.mp4"
       ],
       "capa": "fotos/auto/biquini-pink-2026-12-25-capa.jpg",
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -213,7 +213,7 @@
       "midia": [
         "fotos/auto/tacas-2026-12-27.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
@@ -228,7 +228,7 @@
         "fotos/auto/regata-forrada-2026-12-28.mp4"
       ],
       "capa": "fotos/auto/regata-forrada-2026-12-28-capa.jpg",
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     }
   ]
