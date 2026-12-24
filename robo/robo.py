@@ -5,7 +5,7 @@ import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.reque
 from datetime import datetime, timedelta, timezone
 
 ARQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "marketing.json")
-API = "https://graph.instagram.com/v27.0/"
+API = "https://graph.facebook.com/v27.0/"
 BR = timezone(timedelta(hours=-3))
 TOKEN, SITE = (os.environ.get(k, "").strip() for k in ("IG_TOKEN", "SITE_URL"))
 PERFIL = "achadindazamiga"  # trava: o robô só posta nesta conta
@@ -29,28 +29,26 @@ def api(caminho, metodo="GET", **p):
 
 
 def conectar():
-    """Descobre o número da conta pela chave e recusa qualquer outro perfil."""
+    """Acha a conta da lojinha entre as que a chave alcança e recusa qualquer outra."""
     global CONTA
-    eu = api("me", fields="user_id,username")
-    eu = eu["data"][0] if isinstance(eu.get("data"), list) else eu
-    if eu.get("username") != PERFIL:
-        raise RuntimeError("a chave é de outra conta (@%s)" % eu.get("username"))
-    CONTA = str(eu["user_id"])
+    contas = api("me/assigned_instagram_accounts", fields="id,username", limit="100").get("data", [])
+    CONTA = next((str(c["id"]) for c in contas if c.get("username") == PERFIL), "")
+    if not CONTA:
+        raise RuntimeError("a chave não alcança @%s (alcança: %s)" % (PERFIL, ", ".join("@" + c.get("username", "?") for c in contas) or "nenhuma"))
 
 
-def renovar():
-    """Renova a chave por mais 60 dias. Nunca mostra a chave no registro."""
-    q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": TOKEN})
+def validade():
+    """Avisa quando a chave está perto de vencer. Nunca mostra a chave."""
     try:
-        with urllib.request.urlopen("https://graph.instagram.com/refresh_access_token?" + q, timeout=60) as r:
-            novo = json.load(r)
-    except urllib.error.HTTPError as e:
-        print("Chave não renovada agora (erro %s). Normal nas primeiras 24 horas." % e.code)
-        return
-    print("Chave válida por mais", int(novo["expires_in"]) // 86400, "dias")
-    if novo["access_token"] != TOKEN:
-        print("::add-mask::" + novo["access_token"])
-        print("::warning::O Instagram gerou uma chave nova. Troque o IG_TOKEN antes de a atual vencer.")
+        fim = api("debug_token", input_token=TOKEN)["data"].get("expires_at", 0)
+    except Exception:
+        print("Não deu para ver a validade da chave."); return
+    if not fim:
+        print("Chave sem data para vencer."); return
+    dias = int((fim - time.time()) // 86400)
+    print("Chave vence em", dias, "dias")
+    if dias < 15:
+        sys.exit("A chave do Instagram vence em %s dias: gerar outra e trocar o IG_TOKEN." % dias)
 
 
 def url(m):
@@ -162,8 +160,9 @@ if __name__ == "__main__":
     if "--testar" in sys.argv:  # confere a ligação sem postar nada
         if not TOKEN:
             sys.exit("Falta o segredo IG_TOKEN.")
-        conectar(); renovar()
+        conectar()
         uso = api(CONTA + "/content_publishing_limit", fields="quota_usage")
         print("LIGADO em @%s, com permissão de postar. Nada foi publicado." % PERFIL, uso.get("data"))
+        validade()
         sys.exit(0)
     sys.exit(rodar(datetime.now(BR), "--simular" in sys.argv))
