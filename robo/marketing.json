@@ -171,8 +171,9 @@
         "fotos/auto/conjunto-cropped-2026-12-24.mp4"
       ],
       "capa": "fotos/auto/conjunto-cropped-2026-12-24-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "17909778246673246"
     },
     {
       "id": "auto-mascara-teia-2026-12-25",
