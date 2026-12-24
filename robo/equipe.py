@@ -2,7 +2,7 @@
 Nada vai ao ar por aqui: produto novo e post saem como RASCUNHO e esperam o OK no painel.
 Uso: python equipe.py            (roda todos os ligados)
      python equipe.py marketing  (roda só um)"""
-import hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
+import csv, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -11,10 +11,15 @@ SITE = ROBO.parent
 BR = timezone(timedelta(hours=-3))
 SHOPEE = "https://open-api.affiliate.shopee.com.br/graphql"
 APP, SENHA = (os.environ.get(k, "").strip() for k in ("SHOPEE_APP_ID", "SHOPEE_SECRET"))
+FEED = os.environ.get("SHOPEE_FEED", "").strip()  # planilha oficial da Shopee (Criativo > Feed de produto), renovada todo dia
+AFILIADA = "18379841454"  # código da Kenia na Shopee: é ele que garante a comissão
 LINK_OK = re.compile(r"^https://(onelink\.shein\.com|s\.shopee\.com\.br)/\S+$")
 # Fora da lojinha: cópia de marca, promessa de saúde, íntimo, adulto e proibidos
 FORA = re.compile(r"r[eé]plica|inspirad|contratipo|primeira linha|emagrec|detox|rem[eé]dio|suplement|clareador (de|para)? ?(virilha|[ií]ntim)|virilha|[ií]ntim|sexy ?shop|er[oó]tic|vape|cigarr|arma|faca t[aá]tica|bebida|vinho tinto \d", re.I)
 BUSCAS = {"vestido feminino": "Moda", "conjunto feminino": "Moda", "biquini": "Praia", "maquiagem": "Beleza", "organizador casa": "Casa", "bolsa feminina": "Acessórios"}
+FEED_CATS = {"Women Clothes": "Moda", "Beauty": "Beleza", "Home & Living": "Casa", "Fashion Accessories": "Acessórios", "Women Bags": "Acessórios"}
+FEED_FORA = re.compile(r"\b(broca|parafuso|furadeira|ferramenta|masculin\w*|infantil|beb[eê]|menin[ao]|atacado|revenda|pe[cç]as? de reposi|piercing|anti ?-?envelhec\w*|anti ?-?rugas|anti ?-?idade|instant[aâ]ne[oa]|milagr\w*|cresciment\w*|cura|lingerie|sexy|personalizad[ao])", re.I)
+FEED_FORA_TIPO = {"Tools & Home Improvement", "Gardening", "Safety & Security"}
 MIN_VENDAS, MIN_NOTA, MIN_COMISSAO, MAX_FILA = 1000, 4.6, .07, 24
 
 
@@ -65,8 +70,66 @@ def baixar(url, destino):
         rodar(["ffmpeg", "-y", "-loglevel", "error", "-i", str(bruto), "-vf", "scale='min(900,iw)':-2", "-frames:v", "1", "-q:v", "3", str(destino)])
 
 
+def link_afiliada(url):
+    """Formato oficial da Shopee para montar o link com o código da afiliada."""
+    return "https://s.shopee.com.br/an_redir?" + urllib.parse.urlencode({"origin_link": url, "affiliate_id": AFILIADA, "sub_id": "site"})
+
+
+_feed = None
+def ler_feed():
+    global _feed
+    if _feed is None:
+        if not re.match(r"^https://affiliate\.shopee\.com\.br/api/v1/datafeed/download\?", FEED): raise RuntimeError("endereço da planilha da Shopee inválido")
+        with urllib.request.urlopen(FEED, timeout=60) as r:
+            _feed = list(csv.DictReader(io.TextIOWrapper(r, "utf-8-sig", errors="replace", newline="")))
+        if not _feed or not {"itemid", "title", "sale_price", "item_rating", "product_link", "image_link"} <= set(_feed[0]):
+            _feed = None; raise RuntimeError("a planilha da Shopee mudou de formato")
+    return _feed
+
+
+def numero(v):
+    try: return float(v or 0)
+    except ValueError: return 0.0
+
+
+def serve_feed(x):
+    """A planilha não traz as vendas: escolhe por nota alta, desconto real e preço que cabe no bolso."""
+    p, cheio, desc = numero(x["sale_price"]), numero(x.get("price")), numero(x.get("discount_percentage"))
+    if x.get("global_category1") not in FEED_CATS or x.get("global_category2") in FEED_FORA_TIPO: return "outra categoria"
+    if numero(x["item_rating"]) < 4.8: return "nota baixa"
+    if not 10 <= p <= 200: return "preço fora da faixa"
+    if not 20 <= desc <= 70 or cheio <= p: return "sem desconto bom"
+    if FORA.search(x["title"]) or FEED_FORA.search(x["title"]): return "fora da lojinha"
+    if not re.match(r"^https://shopee\.com\.br/product/\d+/\d+$", x["product_link"]): return "link estranho"
+    return ""
+
+
+def nome_curto(t):
+    t = re.split(r"\s+[-–|/]\s+|[,(\[]", re.sub(r"\s+", " ", t).strip())[0].strip()
+    t = t if len(t) <= 60 else t[:60].rsplit(" ", 1)[0]
+    return re.sub(r"(\s+(de|da|do|para|com|em|e|a|o|no|na|\+|-|&))+$", "", t, flags=re.I)
+
+
+def buscador_feed(D):
+    fila = D["fila"]; conhecidos = {str(a.get("itemId")) for a in D["dados"]["achados"]} | set(fila["recusados"]) | {str(p.get("itemId")) for p in fila["produtos"]}
+    por, avisos, novos, hoje = {}, [], 0, agora().date().isoformat()
+    for x in ler_feed():
+        if not serve_feed(x) and x["itemid"] not in conhecidos: por.setdefault(FEED_CATS[x["global_category1"]], []).append(x)
+    # reveza as categorias. Nota 5,0 cravada costuma ser de poucas avaliações, então vai para o fim; o dia desempata para variar
+    for l in por.values(): l.sort(key=lambda x: (numero(x["item_rating"]) < 5, numero(x["item_rating"]) * 10 + min(numero(x["discount_percentage"]), 50) / 10, hashlib.md5((hoje + x["itemid"]).encode()).hexdigest()), reverse=True)
+    for x in [l[i] for i in range(4) for l in por.values() if i < len(l)]:
+        if novos >= 8 or len(fila["produtos"]) >= MAX_FILA: break
+        i = x["itemid"]; foto = f"fotos/sp-{i}.jpg"
+        try: baixar(x["image_link"], SITE / foto)
+        except Exception as e: avisos.append(f"Foto não baixou: {str(e)[:80]}"); continue
+        fila["produtos"].append({"id": "sp-" + i, "itemId": i, "nome": nome_curto(x["title"]), "categoria": FEED_CATS[x["global_category1"]], "preco": numero(x["sale_price"]), "precoVisto": hoje, "link": link_afiliada(x["product_link"]), "foto": foto, "selo": "", "nota": numero(x["item_rating"]), "frase": "", "ranking": 0, "destaque": False, "ativo": True, "alertas": ["A planilha da Shopee não informa quantos já vendeu.", "O nome veio da loja. Encurte se precisar."]})
+        novos += 1
+    return f"{novos} produto(s) novo(s) da Shopee, com o seu link, para você revisar.", avisos
+
+
 def buscador(D):
     """Traz os mais vendidos da Shopee com o link dela."""
+    if not (APP and SENHA) and FEED: return buscador_feed(D)
     if not (APP and SENHA): return "Esperando a chave da Shopee (AppID e Senha).", ["A conta precisa pedir o acesso em Abrir API, na área de afiliados da Shopee."]
     fila, conhecidos = D["fila"], {str(a.get("itemId")) for a in D["dados"]["achados"]} | set(D["fila"]["recusados"]) | {str(p.get("itemId")) for p in D["fila"]["produtos"]}
     achou, avisos = [], []
@@ -92,9 +155,18 @@ def buscador(D):
 def vitrine(D):
     """Atualiza preço e vendas do que está no site e avisa o que precisa de olho."""
     avisos, mud, hoje = [], 0, agora().date()
+    feed = {}
+    if FEED and not (APP and SENHA):
+        try: feed = {x["itemid"]: x for x in ler_feed()}
+        except Exception as e: avisos.append(str(e)[:120])
     for a in D["dados"]["achados"]:
         if not a["ativo"]: continue
         if not LINK_OK.match(a["link"]): avisos.append(f"{a['nome']}: sem link de afiliada."); continue
+        x = feed.get(str(a.get("itemId")))
+        if x:
+            p = numero(x["sale_price"])
+            if p <= 0 or (a["preco"] and abs(p / a["preco"] - 1) > .4): avisos.append(f"{a['nome']}: o preço mudou muito, para {real(p)}. Confira antes."); continue
+            a.update(preco=p, precoVisto=hoje.isoformat()); mud += 1; continue
         if a.get("itemId") and APP and SENHA:
             try: nos = [n for n in shopee(f"itemId:{int(a['itemId'])}") if str(n["itemId"]) == str(a["itemId"])]; time.sleep(.5)
             except Exception as e: avisos.append(f"{a['nome']}: {str(e)[:100]}"); continue
