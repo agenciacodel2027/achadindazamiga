@@ -14,8 +14,9 @@ function deQuem(a) { try { return /(^|\.)shopee\.com\.br$/.test(new URL(a.link).
 const img = (a, preguica = true) => h("img", { loading: preguica ? "lazy" : "eager", alt: a.foto ? a.nome : "", src: a.foto || "logo.svg", className: a.foto ? "" : "vazia" });
 const preco = a => a.preco ? real(a.preco) : "Ver preço";
 const visto = a => a.preco && a.precoVisto && h("div", { className: "visto", textContent: "preço visto em " + a.precoVisto.split("-").reverse().slice(0, 2).join("/") });
-const selo = a => { const t = a.ranking ? a.ranking + "º mais vendido" : a.selo; return t && h("span", { className: "selo", textContent: t }); };
-const comprar = (a, texto) => { const l = h("a", { className: "botao", textContent: texto || (seguro(a.link) ? "Ver na " + deQuem(a) : "Procurar na lojinha"), href: seguro(a.link) || loja, target: "_blank", rel: REL, onclick: () => { contar(a.id); saiu = { id: a.id, hora: Date.now() }; } }); l.setAttribute("aria-label", "Ver na " + deQuem(a) + ": " + a.nome); return l; };
+let semBuraco = 0; // até onde a lista vai 1, 2, 3... sem pular; depois disso o selo sai sem número
+const selo = a => { const t = a.ranking ? (a.ranking <= semBuraco ? a.ranking + "º mais vendido" : "Mais vendido") : a.selo; return t && h("span", { className: "selo", textContent: t }); };
+const comprar = (a, texto) => { const l = h("a", { className: "botao", textContent: texto || (seguro(a.link) ? "Comprar na " + deQuem(a) : "Procurar na lojinha"), href: seguro(a.link) || loja, target: "_blank", rel: REL, onclick: () => { contar(a.id); saiu = { id: a.id, hora: Date.now() }; } }); l.setAttribute("aria-label", (texto || "Comprar na " + deQuem(a)) + ": " + a.nome); return l; };
 const foto = (a, extra) => { const b = h("button", { type: "button", className: "foto", onclick: () => abrirProduto(a.id) }, img(a), extra); b.setAttribute("aria-label", "Ver detalhes: " + a.nome); return b; };
 const card = a => h("article", { className: "card" }, foto(a, selo(a)), h("div", { className: "corpo" }, h("h3", { textContent: a.nome }), a.frase && h("p", { className: "frase", textContent: a.frase }), h("div", { className: "preco", textContent: preco(a) }), visto(a), comprar(a)));
 const mini = a => h("button", { type: "button", onclick: () => abrirProduto(a.id) }, h("span", { className: "q" }, img(a)), h("b", { textContent: preco(a) }), a.nome);
@@ -92,6 +93,7 @@ async function abrir() {
   if (!r.ok) throw new Error(r.status);
   const d = await r.json(), c = d.config; loja = seguro(c.lojinha);
   itens = d.achados.filter(a => a.ativo).sort((a, b) => (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0)); porId = Object.fromEntries(itens.map(a => [a.id, a])); looks = d.looks || [];
+  while (itens.some(a => a.ranking === semBuraco + 1)) semBuraco++;
   $("nome").textContent = c.nome; $("frase").textContent = c.frase;
   $("lojinha").href = loja; $("lojinha").onclick = () => contar("lojinha");
   $("insta").href = "https://www.instagram.com/" + encodeURIComponent(c.instagram) + "/";
@@ -150,19 +152,22 @@ async function abrir() {
   for (const n of ["Moda", "Casa", "Praia", "Beleza", "Acessórios", ...itens.map(a => a.categoria)]) TEMAS[n] = a => a.categoria === n;
   TEMAS["Tudo"] = () => true;
   const CAPA = { "Até R$ 30": "brincos-flor", "Praia": "maio-preto", "Moda": "vestido-fenda", "Beleza": "lapis-labial", "Casa": "tacas", "Acessórios": "bolsa-preta", "Tudo": "calca-jeans" };
-  let tema = "Tudo";
+  let tema = "Tudo", quantosVer = 12;
   const mostrar = () => {
     const q = limpo($("busca").value.trim()), o = $("ordem").value;
     let l = itens.filter(a => (q || TEMAS[tema](a)) && limpo([a.nome, a.categoria, a.frase, deQuem(a)].join(" ")).includes(q));
     if (o) l = [...l].sort((a, b) => o === "menor" ? (a.preco || 1e9) - (b.preco || 1e9) : (b.preco || 0) - (a.preco || 0));
-    $("grade").replaceChildren(...l.map(card));
+    $("grade").replaceChildren(...l.slice(0, quantosVer).map(card));
+    const falta = l.length - quantosVer; $("mais").hidden = falta <= 0; $("mais").textContent = "Ver mais " + Math.min(12, falta) + (falta === 1 ? " achado" : " achados");
     $("quantos").textContent = l.length ? l.length + (l.length === 1 ? " achado" : " achados") + (q ? " para “" + $("busca").value.trim() + "”" : tema === "Tudo" ? "" : " em " + tema) : "Não achei esse. Tenta outra palavra ou abre a lojinha completa, aqui embaixo.";
     [...$("temas").children].forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.t === tema));
   };
+  const doZero = () => { quantosVer = 12; mostrar(); };
   $("temas").append(...Object.keys(TEMAS).filter(t => itens.some(TEMAS[t])).map(t => {
-    const b = h("button", { type: "button", onclick: () => { tema = t; $("busca").value = ""; mostrar(); } }, h("img", { alt: "", loading: "lazy", src: (porId[CAPA[t]] || itens.find(TEMAS[t])).foto || "logo.svg" }), h("span", { textContent: t })); b.dataset.t = t; return b;
+    const b = h("button", { type: "button", onclick: () => { tema = t; $("busca").value = ""; doZero(); } }, h("img", { alt: "", loading: "lazy", src: (porId[CAPA[t]] || itens.find(TEMAS[t])).foto || "logo.svg" }), h("span", { textContent: t })); b.dataset.t = t; return b;
   }));
-  $("busca").oninput = mostrar; $("ordem").onchange = mostrar; mostrar(); separar(); rota();
+  $("busca").oninput = doZero; $("ordem").onchange = doZero; mostrar();
+  $("mais").onclick = () => { const n = $("grade").children.length; quantosVer += 12; mostrar(); $("grade").children[n].querySelector(".foto").focus({ preventScroll: true }); contar("ver-mais"); }; separar(); rota();
   document.querySelectorAll(".trilho").forEach(porSetas);
   if (/^[a-z0-9-]+$/.test(c.contador || "")) {
     const s = h("script", { async: true, src: "https://gc.zgo.at/count.js" }); s.dataset.goatcounter = "https://" + c.contador + ".goatcounter.com/count"; document.body.append(s);
