@@ -5,7 +5,7 @@ const real = v => Number(v).toLocaleString("pt-BR", { style: "currency", currenc
 const limpo = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function h(tag, props, ...filhos) { const e = document.createElement(tag); Object.assign(e, props); e.append(...filhos.filter(f => f != null && f !== false && f !== "")); return e; }
 const REL = "sponsored noopener";
-let itens = [], porId = {}, loja = "", looks = [];
+let itens = [], porId = {}, loja = "", looks = [], grupo = "", saiu = null;
 
 function contar(nome) { // só conta se a página tiver contador configurado
   if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "clique-" + nome, title: nome, event: true });
@@ -15,7 +15,7 @@ const img = (a, preguica = true) => h("img", { loading: preguica ? "lazy" : "eag
 const preco = a => a.preco ? real(a.preco) : "Ver preço";
 const visto = a => a.preco && a.precoVisto && h("div", { className: "visto", textContent: "preço visto em " + a.precoVisto.split("-").reverse().slice(0, 2).join("/") });
 const selo = a => { const t = a.ranking ? a.ranking + "º mais vendido" : a.selo; return t && h("span", { className: "selo", textContent: t }); };
-const comprar = (a, texto) => { const l = h("a", { className: "botao", textContent: texto || (seguro(a.link) ? "Ver na " + deQuem(a) : "Procurar na lojinha"), href: seguro(a.link) || loja, target: "_blank", rel: REL, onclick: () => contar(a.id) }); l.setAttribute("aria-label", "Ver na " + deQuem(a) + ": " + a.nome); return l; };
+const comprar = (a, texto) => { const l = h("a", { className: "botao", textContent: texto || (seguro(a.link) ? "Ver na " + deQuem(a) : "Procurar na lojinha"), href: seguro(a.link) || loja, target: "_blank", rel: REL, onclick: () => { contar(a.id); saiu = { id: a.id, hora: Date.now() }; } }); l.setAttribute("aria-label", "Ver na " + deQuem(a) + ": " + a.nome); return l; };
 const foto = (a, extra) => { const b = h("button", { type: "button", className: "foto", onclick: () => abrirProduto(a.id) }, img(a), extra); b.setAttribute("aria-label", "Ver detalhes: " + a.nome); return b; };
 const card = a => h("article", { className: "card" }, foto(a, selo(a)), h("div", { className: "corpo" }, h("h3", { textContent: a.nome }), a.frase && h("p", { className: "frase", textContent: a.frase }), h("div", { className: "preco", textContent: preco(a) }), visto(a), comprar(a)));
 const mini = a => h("button", { type: "button", onclick: () => abrirProduto(a.id) }, h("span", { className: "q" }, img(a)), h("b", { textContent: preco(a) }), a.nome);
@@ -58,6 +58,27 @@ $("produto").addEventListener("close", () => { if (location.hash.startsWith("#p/
 $("produto").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 addEventListener("popstate", rota);
 
+/* Quem foi para a loja e voltou: sugere parecidos. Uma vez por produto e no máximo 3 por visita, só na memória da página */
+const sugeridos = new Set();
+function voltou() {
+  if (document.visibilityState !== "visible" || !saiu) return;
+  const a = porId[saiu.id], rapido = Date.now() - saiu.hora < 3000, d = $("voltou");
+  if (rapido) return;
+  saiu = null;
+  if (!a || d.open || sugeridos.has(a.id) || sugeridos.size >= 3) return;
+  const longe = x => a.preco && x.preco ? Math.abs(x.preco - a.preco) : 1e9;
+  const outros = itens.filter(x => x !== a && x.categoria === a.categoria && seguro(x.link)).sort((x, y) => longe(x) - longe(y)).slice(0, 3);
+  if (!outros.length) return;
+  sugeridos.add(a.id); contar("voltou-" + a.id);
+  const fecha = h("button", { type: "button", className: "fecha", textContent: "×", onclick: () => d.close() }); fecha.setAttribute("aria-label", "Fechar");
+  const de = comprar(a, "Abrir de novo: " + a.nome); de.className = "denovo";
+  const zap = grupo && h("a", { className: "botao claro", textContent: "Receber ofertas no grupo", href: grupo, target: "_blank", rel: "noopener", onclick: () => contar("grupo-voltou") });
+  d.replaceChildren(fecha, h("h2", { id: "vNome", textContent: "Ainda na dúvida? Olha esses parecidos" }), h("div", { className: "opcoes" }, ...outros.map(x => { const c = card(x); c.querySelector(".foto").onclick = () => { d.close(); abrirProduto(x.id); }; return c; })), h("div", { className: "fim" }, zap, de));
+  d.showModal(); d.scrollTop = 0;
+}
+document.addEventListener("visibilitychange", voltou);
+$("voltou").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
 function montarLook(l) {
   const p = l.itens.map(i => porId[i]).filter(Boolean); if (p.length < 2) return null;
   const completo = p.every(a => a.preco);
@@ -74,7 +95,7 @@ async function abrir() {
   $("nome").textContent = c.nome; $("frase").textContent = c.frase;
   $("lojinha").href = loja; $("lojinha").onclick = () => contar("lojinha");
   $("insta").href = "https://www.instagram.com/" + encodeURIComponent(c.instagram) + "/";
-  const g = seguro(c.grupo);
+  const g = grupo = seguro(c.grupo);
   if (g) { $("grupo").hidden = $("grupoTopo").hidden = false; $("grupoTexto").textContent = c.grupoTexto || "Entra que eu mando os achados do dia por lá."; for (const i of ["grupoLink", "grupoTopo"]) { $(i).href = g; $(i).onclick = () => contar("grupo"); } }
   // Tema de época: vale até a data "ate" (horário de Brasília) e troca ou some sozinho
   const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), t = (d.epocas || []).find(x => x.ate >= dia && (!x.de || x.de <= dia));

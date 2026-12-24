@@ -147,3 +147,8 @@ body{text-align:center}
 @media(min-width:600px){.abre{align-items:stretch;grid-template:"t t t" auto "a v b" clamp(380px,54vh,660px)/minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);max-width:none;padding-inline:max(24px,calc((100vw - 980px)/2))}
 .palco{min-height:0}.abre figure>img{position:absolute;inset:0}.fala{max-width:900px;padding:40px 0 20px}.fala h1{font-size:clamp(2.3rem,4.6vw,3.5rem)}.fala p{max-width:60ch}.fala .entrar{display:inline-block;margin:10px 0 0 18px}}
 @media(orientation:landscape) and (max-height:520px){.abre{align-items:center;grid-template:"v t" minmax(300px,calc(100vh - 56px))/minmax(0,1fr) minmax(0,1.2fr);padding-inline:24px}.palco{height:100%}.fala{padding:34px 0 16px}.fala h1{font-size:1.7rem}.fala p{font-size:.95rem;margin:8px auto 10px}.fala .entrar{display:block;margin:4px auto 0}}
+/* Sugestões para quem foi à loja e voltou */
+#voltou[open]{display:block;padding:64px 16px 24px;text-align:center}#voltou h2{font-size:1.6rem;line-height:1.15;margin:0 0 18px}
+.opcoes{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.opcoes .card:nth-child(3){display:none}
+.fim{display:grid;justify-items:center;gap:12px;margin-top:20px}.denovo{color:var(--vinho);font-weight:700;padding:10px 0}
+@media(min-width:760px){#voltou[open]{width:min(820px,94vw);padding:40px 32px 28px}.opcoes{grid-template-columns:repeat(3,minmax(0,1fr))}.opcoes .card:nth-child(3){display:flex}}
