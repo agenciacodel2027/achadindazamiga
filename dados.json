@@ -805,6 +805,51 @@
       "ativo": true,
       "frase": "Pro dia de cuidar do cabelo em casa.",
       "vendas": 7000
+    },
+    {
+      "id": "sp-22394957261",
+      "itemId": "22394957261",
+      "nome": "Conjunto de saia e colete com manga, plus size",
+      "categoria": "Moda",
+      "preco": 123.61,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1704063628%2F22394957261&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22394957261.jpg",
+      "selo": "",
+      "frase": "Saia midi e colete, já vem combinando.",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "id": "sp-58268764841",
+      "itemId": "58268764841",
+      "nome": "Regata de tricô modal, alça larga",
+      "categoria": "Moda",
+      "preco": 39.89,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1927880030%2F58268764841&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-58268764841.jpg",
+      "selo": "",
+      "frase": "Vai com calça de alfaiataria e com jeans.",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "id": "sp-50463449920",
+      "itemId": "50463449920",
+      "nome": "Garrafa térmica inox Modus, 750 ml",
+      "categoria": "Casa",
+      "preco": 52.99,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1118395504%2F50463449920&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-50463449920.jpg",
+      "selo": "",
+      "frase": "Com alça, pra levar na bolsa ou na academia.",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true
     }
   ],
   "necessidades": [
