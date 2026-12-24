@@ -231,6 +231,78 @@
       "capa": "fotos/auto/regata-forrada-2026-12-28-capa.jpg",
       "status": "aprovado",
       "erro": ""
+    },
+    {
+      "id": "auto-toalha-banhao-2026-12-29",
+      "auto": true,
+      "produto": "toalha-banhao",
+      "data": "2026-12-29T19:00",
+      "formato": "Foto",
+      "tema": "Toalha banhão 100% algodão",
+      "legenda": "Sua casa pediu isso. Toalha banhão 100% algodão. Banho com cara de hotel. O preço muda com o tamanho. Na Shopee, 20 mil+ vendidos. R$ 19,89 no dia 23/12, e o preço pode mudar. Ficaria na sua casa ou é presente? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/toalha-banhao-2026-12-29.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-gel-sobrancelha-2026-12-30",
+      "auto": true,
+      "produto": "gel-sobrancelha",
+      "data": "2026-12-30T12:00",
+      "formato": "Reel",
+      "tema": "Gel para sobrancelha SHEGLAM",
+      "legenda": "Achado pra sua necessaire. Gel para sobrancelha SHEGLAM. Sobrancelha no lugar, sem perder tempo no espelho. R$ 18,66 no dia 22/12, e o preço pode mudar. Você já usa algo assim? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/auto/gel-sobrancelha-2026-12-30.mp4"
+      ],
+      "capa": "fotos/auto/gel-sobrancelha-2026-12-30-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-top-mocha-2026-12-30",
+      "auto": true,
+      "produto": "top-mocha",
+      "data": "2026-12-30T19:00",
+      "formato": "Foto",
+      "tema": "Top tomara que caia marrom mocha",
+      "legenda": "Vestiu, tá pronta. Top tomara que caia marrom mocha. Fica por baixo do ombro de fora sem alça aparecendo. R$ 35,99 no dia 22/12, e o preço pode mudar. Usaria no trabalho ou no passeio? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/auto/top-mocha-2026-12-30.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-maio-preto-2026-12-31",
+      "auto": true,
+      "produto": "maio-preto",
+      "data": "2026-12-31T12:00",
+      "formato": "Reel",
+      "tema": "Maiô preto de alça larga",
+      "legenda": "O verão pede esse. Maiô preto de alça larga. O preto que resolve praia, piscina e short por cima. R$ 88,26 no dia 22/12, e o preço pode mudar. Praia ou piscina? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/auto/maio-preto-2026-12-31.mp4"
+      ],
+      "capa": "fotos/auto/maio-preto-2026-12-31-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-bolsa-preta-2026-12-31",
+      "auto": true,
+      "produto": "bolsa-preta",
+      "data": "2026-12-31T19:00",
+      "formato": "Foto",
+      "tema": "Bolsa de ombro preta com fivelas",
+      "legenda": "Pequeno e faz diferença. Bolsa de ombro preta com fivelas. Fivela, pregas e alça curta. Muda a cara do look básico. R$ 53,52 no dia 22/12, e o preço pode mudar. Pra você ou pra dar de presente? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/auto/bolsa-preta-2026-12-31.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
     }
   ]
 }

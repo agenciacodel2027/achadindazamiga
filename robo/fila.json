@@ -1,4 +1,165 @@
 {
-  "produtos": [],
+  "produtos": [
+    {
+      "id": "sp-22394957261",
+      "itemId": "22394957261",
+      "nome": "Conjunto feminino Saía e colete com manga Plus Size",
+      "categoria": "Moda",
+      "preco": 123.61,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1704063628%2F22394957261&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22394957261.jpg",
+      "selo": "",
+      "nota": 4.96,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-22397765563",
+      "itemId": "22397765563",
+      "nome": "Kit Matizador Marsala Capilar Cabelo Shampoo + Mascara",
+      "categoria": "Beleza",
+      "preco": 26.9,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F387396391%2F22397765563&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22397765563.jpg",
+      "selo": "",
+      "nota": 4.97,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-55857003670",
+      "itemId": "55857003670",
+      "nome": "Porta Canetas Pincel",
+      "categoria": "Casa",
+      "preco": 20.97,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1205689022%2F55857003670&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-55857003670.jpg",
+      "selo": "",
+      "nota": 4.99,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-58264865856",
+      "itemId": "58264865856",
+      "nome": "1 peça Brinco Modelo Ramo Folhado com Zircônia",
+      "categoria": "Acessórios",
+      "preco": 16.99,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1577788984%2F58264865856&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-58264865856.jpg",
+      "selo": "",
+      "nota": 4.98,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-58268764841",
+      "itemId": "58268764841",
+      "nome": "Regata Feminina Tricot Modal Ponto Escama Alça Larga Decote",
+      "categoria": "Moda",
+      "preco": 39.89,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1927880030%2F58268764841&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-58268764841.jpg",
+      "selo": "",
+      "nota": 4.95,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-43658175256",
+      "itemId": "43658175256",
+      "nome": "1000 Peças Pingente De Strass Colorido Misto Decoração",
+      "categoria": "Beleza",
+      "preco": 13.9,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F827149878%2F43658175256&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-43658175256.jpg",
+      "selo": "",
+      "nota": 4.96,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-50463449920",
+      "itemId": "50463449920",
+      "nome": "MODUS Garrafa Térmica 750ml Inox com Alça Quente & Frio",
+      "categoria": "Casa",
+      "preco": 52.99,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1118395504%2F50463449920&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-50463449920.jpg",
+      "selo": "",
+      "nota": 4.99,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    },
+    {
+      "id": "sp-44517536271",
+      "itemId": "44517536271",
+      "nome": "Grande Broche Floral de Cristal Rosa Azul Verde com Strass",
+      "categoria": "Acessórios",
+      "preco": 10.63,
+      "precoVisto": "2026-12-24",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F772377290%2F44517536271&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-44517536271.jpg",
+      "selo": "",
+      "nota": 4.97,
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "alertas": [
+        "A planilha da Shopee não informa quantos já vendeu.",
+        "O nome veio da loja. Encurte se precisar."
+      ]
+    }
+  ],
   "recusados": []
 }
