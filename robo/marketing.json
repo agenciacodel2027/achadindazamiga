@@ -203,8 +203,9 @@
         "fotos/auto/biquini-pink-2026-12-25.mp4"
       ],
       "capa": "fotos/auto/biquini-pink-2026-12-25-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "17961281922322863"
     },
     {
       "id": "auto-tacas-2026-12-27",
