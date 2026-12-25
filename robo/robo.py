@@ -115,11 +115,13 @@ def rodar(agora, simular):
         d = json.load(a)
     try:
         with open(os.path.join(os.path.dirname(ARQ), "equipe.json"), encoding="utf-8") as a:
-            if not json.load(a)["robos"]["postador"]["ligado"]:
+            robos = json.load(a)["robos"]
+            if not robos["postador"]["ligado"]:
                 print("Postador pausado no painel."); return 0
     except FileNotFoundError:
-        pass
-    fila = sorted((p for p in d["posts"] if p["status"] == "aprovado" and quando(p) <= agora), key=quando)
+        robos = {}
+    auto = robos.get("automatico", {}).get("ligado", False)  # desligou no painel: post sem aprovação não sai mais
+    fila = sorted((p for p in d["posts"] if p["status"] == "aprovado" and quando(p) <= agora and (auto or not p.get("semOk"))), key=quando)
     print(len(fila), "post(s) aprovado(s) na hora")
     if not fila:
         return 0

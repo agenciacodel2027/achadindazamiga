@@ -1,5 +1,6 @@
 """Equipe da lojinha: roda sozinha no GitHub, por regras, sem IA paga e sem o Claude.
-Nada vai ao ar por aqui: produto novo e post saem como RASCUNHO e esperam o OK no painel.
+Com o robô "automatico" DESLIGADO, produto novo e post saem como RASCUNHO e esperam o OK no painel.
+Com ele LIGADO (autorizado pelos donos em 25/12/2026): até 3 produtos da Shopee por dia no site e até 2 posts por dia, com as travas abaixo.
 Uso: python equipe.py            (roda todos os ligados)
      python equipe.py marketing  (roda só um)"""
 import csv, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
@@ -20,6 +21,15 @@ BUSCAS = {"vestido feminino": "Moda", "conjunto feminino": "Moda", "biquini": "P
 FEED_CATS = {"Women Clothes": "Moda", "Beauty": "Beleza", "Home & Living": "Casa", "Fashion Accessories": "Acessórios", "Women Bags": "Acessórios"}
 FEED_FORA = re.compile(r"\b(broca|parafuso|furadeira|ferramenta|masculin\w*|infantil|beb[eê]|menin[ao]|atacado|revenda|pe[cç]as? de reposi|piercing|anti ?-?envelhec\w*|anti ?-?rugas|anti ?-?idade|instant[aâ]ne[oa]|milagr\w*|cresciment\w*|cura|lingerie|sexy|personalizad[ao])", re.I)
 FEED_FORA_TIPO = {"Tools & Home Improvement", "Gardening", "Safety & Security"}
+# Travas do automático: só o que tem cara de lojinha, e a palavra precisa vir no começo do nome
+AUTO_SIM = {
+    "Moda": r"vestido|conjunto|blusa|blusinha|regata|saia|short|shorts|cal[cç]a|macac[aã]o|macaquinho|cropped|camisa|camiseta|bermuda|pantalona|cardigan|jaqueta|blazer|kimono",
+    "Beleza": r"batom|r[ií]mel|paleta|pinc[eé]l|pinc[eé]is|gloss|m[aá]scara (de c[ií]lios|capilar|de hidrata\w+)|shampoo|hidratante|esponja|necessaire|blush|corretivo|delineador|escova|iluminador|esmalte",
+    "Casa": r"toalhas?|jogo de (cama|len[cç]ol|ta[cç]as|copos|toalhas?|panelas|x[ií]caras)|len[cç]ol|colcha|cobre ?leito|ta[cç]as?|copos?|garrafa|x[ií]caras?|potes?|organizador|almofada|cortina|tapete|manta|lumin[aá]ria|abajur|vaso|tigelas?|canecas?|fronhas?|bandeja|cesto",
+    "Acessórios": r"bolsa|brincos?|colar|pulseiras?|[oó]culos de sol|cinto|mochila|carteira|rel[oó]gio|tiara|presilhas?|len[cç]o"}
+AUTO_NAO = re.compile(r"calcinha|suti[aã]|cueca|lingerie|sensual|sexy|camisola|baby ?doll|fio dental|bod(y|ies)|transparen|biqu[ií]ni|mai[oô]|decot|cinta|modelador|cosplay|fantasia|pole|sado|masculin|infantil|juvenil|beb[eê]|kids|pet\b|cachorr|gato|crist[aã]|cat[oó]lic|evang[eé]lic|umbanda|time|futebol|flamengo|corinthians|palmeiras|nike|adidas|puma|lacoste|gucci|chanel|dior|prada|vuitton|hermes|versace|burberry|calvin|tommy|ray ?-?ban|oakley|rolex|pandora|vivara|disney|stitch|hello kitty|barbie|stanley|kit \d{2,}|\d{3,}|defeito|usad[oa]|avulso|esquerda|direita|bolsonar|lula|petista|patriota|pol[ií]tic|religios|nossa senhora|santo|santa|jesus|b[ií]blic|orix|harry|potter|hulk|marvel|crep[uú]sculo|anime|naruto|basquete|meme|stresse|uniforme|scrub|jaleco|enfermagem|unissex|punk|baddy|vi[uú]v|costas nuas|natal|r[eé]veillon|p[aá]scoa|18k|banhad[oa] a ouro|polygel|plafon|emerg[eê]ncia|lixeira|frase", re.I)
+AUTO_CAT_NAO = re.compile(r"lingerie|sleep|under|intim|swim|sex|religi|party|hosiery|socks", re.I)
+AUTO_PRODUTOS, AUTO_POSTS, AUTO_DIAS = 3, 2, 7
 MIN_VENDAS, MIN_NOTA, MIN_COMISSAO, MAX_FILA = 1000, 4.6, .07, 24
 
 
@@ -110,6 +120,48 @@ def nome_curto(t):
     return re.sub(r"(\s+(de|da|do|para|com|em|e|a|o|no|na|\+|-|&))+$", "", t, flags=re.I)
 
 
+def automatico_ligado(D): return bool(D["equipe"]["robos"].get("automatico", {}).get("ligado"))
+
+
+def serve_auto(x):
+    """Travas de quando ninguém olha antes. Vazio = serve."""
+    r, cat, n = serve_feed(x), FEED_CATS.get(x.get("global_category1")), nome_curto(x["title"])
+    if r: return r
+    if AUTO_NAO.search(x["title"]) or AUTO_CAT_NAO.search(x.get("global_category2") or ""): return "não entra sem revisão"
+    if not re.match(r"^(kit (com )?(\d )?|\d )?(" + AUTO_SIM[cat] + r")\b", n, re.I): return "não tem cara da lojinha"
+    if not 3 <= len(n.split()) <= 9 or len(n) < 14 or re.search(r"[^\w\s.%+-]|_", n) or n.isupper() or not n[-1].isalpha() and not n.endswith("cm"): return "nome confuso"
+    return ""
+
+
+def automatico(D):
+    """Coloca até 3 produtos por dia no site e tira os que passaram de 7 dias, porque a planilha muda todo dia e o preço não dá para conferir de novo."""
+    if not FEED: raise RuntimeError("falta o endereço da planilha da Shopee")
+    ach, hoje, avisos, sairam = D["dados"]["achados"], agora().date(), [], 0
+    for a in ach:
+        if a["ativo"] and a.get("autoEm") and (hoje - datetime.fromisoformat(a["precoVisto"]).date()).days >= AUTO_DIAS: a["ativo"] = False; sairam += 1
+    postos = [a for a in ach if a.get("autoEm") == hoje.isoformat()]
+    ids = {str(a.get("itemId")) for a in ach} | {str(i) for i in D["fila"]["recusados"]} | {str(p.get("itemId")) for p in D["fila"]["produtos"]}
+    nomes, por = {chave(a["nome"]) for a in ach}, {}
+    for x in ler_feed():
+        if x["itemid"] not in ids and not serve_auto(x) and chave(nome_curto(x["title"])) not in nomes: por.setdefault(FEED_CATS[x["global_category1"]], []).append(x)
+    for l in por.values(): l.sort(key=lambda x: (numero(x["item_rating"]) < 5, numero(x["item_rating"]) * 10 + min(numero(x["discount_percentage"]), 50) / 10, hashlib.md5((hoje.isoformat() + x["itemid"]).encode()).hexdigest()), reverse=True)
+    # um por categoria no dia, e cada dia começa por uma categoria diferente
+    cats = sorted(por); k = hoje.toordinal() % max(1, len(cats)); usadas = {a["categoria"] for a in postos}
+    for cat in cats[k:] + cats[:k]:
+        if len(postos) >= AUTO_PRODUTOS: break
+        if cat in usadas: continue
+        for x in por[cat][:4]:
+            i = x["itemid"]; foto = f"fotos/sp-{i}.jpg"
+            try:
+                baixar(x["image_link"], SITE / foto)
+                if (SITE / foto).stat().st_size < 12000: raise RuntimeError("foto ruim")
+            except Exception as e: (SITE / foto).unlink(missing_ok=True); avisos.append(f"Foto não serviu: {str(e)[:80]}"); continue
+            a = {"id": "sp-" + i, "itemId": i, "nome": (lambda n: n[0].upper() + n[1:])(nome_curto(x["title"])), "categoria": cat, "preco": numero(x["sale_price"]), "precoVisto": hoje.isoformat(), "link": link_afiliada(x["product_link"]), "foto": foto, "selo": "", "frase": "", "ranking": 0, "destaque": False, "ativo": True, "autoEm": hoje.isoformat()}
+            ach.append(a); postos.append(a); break
+    if len(postos) < AUTO_PRODUTOS: avisos.append(f"Só {len(postos)} produto(s) passaram nas travas hoje.")
+    return f"{len(postos)} produto(s) de hoje no site. {sairam} saíram por passar de {AUTO_DIAS} dias.", avisos
+
+
 def buscador_feed(D):
     fila = D["fila"]; conhecidos = {str(a.get("itemId")) for a in D["dados"]["achados"]} | set(fila["recusados"]) | {str(p.get("itemId")) for p in fila["produtos"]}
     por, avisos, novos, hoje = {}, [], 0, agora().date().isoformat()
@@ -129,6 +181,7 @@ def buscador_feed(D):
 
 def buscador(D):
     """Traz os mais vendidos da Shopee com o link dela."""
+    if automatico_ligado(D): return "O automático está escolhendo os produtos.", []
     if not (APP and SENHA) and FEED: return buscador_feed(D)
     if not (APP and SENHA): return "Esperando a chave da Shopee (AppID e Senha).", ["A conta precisa pedir o acesso em Abrir API, na área de afiliados da Shopee."]
     fila, conhecidos = D["fila"], {str(a.get("itemId")) for a in D["dados"]["achados"]} | set(D["fila"]["recusados"]) | {str(p.get("itemId")) for p in D["fila"]["produtos"]}
@@ -226,9 +279,30 @@ def legenda(a):
     return f"{abre} {a['nome']}. {a.get('frase') or ''}{v} {real(a['preco'])} no dia {dia(a['precoVisto'])}, e o preço pode mudar. {PERGUNTAS.get(a['categoria'], PERGUNTAS['Casa'])} Link na bio. #publi #achadinhos #{loja(a).lower()}".replace("  ", " ").replace("  ", " ")
 
 
+def marketing_auto(D, posts, t):
+    """Posts de HOJE com os produtos que entraram hoje: o preço foi visto nesta manhã. No máximo 2 posts por dia, somando os de vocês."""
+    hoje, avisos, feitos = t.date().isoformat(), [], 0
+    for p in [p for p in posts if p.get("auto") and p["status"] == "rascunho" and p["data"][:10] <= hoje]:
+        for m in [*p["midia"], p.get("capa")]:
+            if m and m.startswith("fotos/auto/"): (SITE / m).unlink(missing_ok=True)
+        posts.remove(p)
+    do_dia = [p for p in posts if p["data"][:10] == hoje and p["status"] != "rascunho"]
+    ja = {p.get("produto") for p in posts}
+    novos = [a for a in D["dados"]["achados"] if a["ativo"] and a.get("autoEm") == hoje and a["precoVisto"] == hoje and a["id"] not in ja and LINK_OK.match(a["link"])]
+    vagas = [f"{hoje}T{h}:00" for h in ("12", "19") if f"{hoje}T{h}" not in {p["data"][:13] for p in do_dia} and f"{hoje}T{h}:00" > (t + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M")]
+    for vaga in vagas[:max(0, AUTO_POSTS - len(do_dia))]:
+        while novos:
+            a = novos.pop(0); f = "Foto" if vaga[11:13] == "12" else "Reel"
+            try: arq, capa = criativo(a, f, f"fotos/auto/{a['id']}-{hoje}")
+            except Exception as e: avisos.append(f"{a['nome']}: {str(e)[:120]}"); continue
+            posts.append({"id": f"auto-{a['id']}-{hoje}", "auto": True, "semOk": True, "produto": a["id"], "data": vaga, "formato": f, "tema": a["nome"], "legenda": legenda(a), "midia": [arq], **({"capa": capa} if capa else {}), "status": "aprovado", "erro": ""}); feitos += 1; break
+    return f"{feitos} post(s) automáticos para hoje. {len(do_dia)} já estavam marcados.", avisos
+
+
 def marketing(D):
-    """Monta arte, vídeo curto e legenda dos próximos posts, sempre como rascunho."""
+    """Monta arte, vídeo curto e legenda dos próximos posts, como rascunho (ou já liberado, se o automático estiver ligado)."""
     posts, t = D["marketing"]["posts"], agora()
+    if automatico_ligado(D): return marketing_auto(D, posts, t)
     limite = (t - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M")
     for p in [p for p in posts if p.get("auto") and p["status"] == "rascunho" and p["data"] < limite]:
         for m in [*p["midia"], p.get("capa")]:
@@ -262,7 +336,7 @@ def comercial(D):
     return "Mensagem do grupo pronta para copiar.", []
 
 
-ROBOS = {"buscador": buscador, "vitrine": vitrine, "marketing": marketing, "comercial": comercial}
+ROBOS = {"buscador": buscador, "vitrine": vitrine, "automatico": automatico, "marketing": marketing, "comercial": comercial}
 ARQS = {"dados": SITE / "dados.json", "fila": ROBO / "fila.json", "equipe": ROBO / "equipe.json", "marketing": ROBO / "marketing.json"}
 
 

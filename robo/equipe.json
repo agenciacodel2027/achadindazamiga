@@ -1,5 +1,14 @@
 {
   "robos": {
+    "automatico": {
+      "nome": "Automático",
+      "faz": "Coloca até 3 produtos da Shopee por dia no site e publica até 2 posts por dia no Instagram, sem esperar aprovação. Pause para voltar a aprovar tudo.",
+      "ligado": true,
+      "ultima": "",
+      "resultado": "Ainda não rodou.",
+      "avisos": [],
+      "ok": true
+    },
     "buscador": {
       "nome": "Buscador",
       "faz": "Procura os mais vendidos da Shopee e pega o seu link.",
@@ -38,7 +47,7 @@
     },
     "postador": {
       "nome": "Postador",
-      "faz": "Publica no Instagram só o que você aprovou.",
+      "faz": "Publica no Instagram o que você aprovou e os posts do Automático, quando ele está ligado.",
       "ligado": true,
       "ultima": "",
       "resultado": "Ainda não rodou.",
