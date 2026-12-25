@@ -1,7 +1,8 @@
 "use strict";
 /* Público: achados, página e posts. Privado: vendas (repositório "-gestao"). */
 const TESTE = ["localhost", "127.0.0.1"].includes(location.hostname);
-const DONO = location.hostname.split(".")[0], SITE = location.pathname.split("/")[1], GESTAO = SITE + "-gestao";
+const NOGITHUB = location.hostname.endsWith(".github.io"); // no domínio próprio o endereço não diz o repositório
+const DONO = NOGITHUB ? location.hostname.split(".")[0] : "agenciacodel2027", SITE = NOGITHUB ? location.pathname.split("/")[1] : "achadindazamiga", GESTAO = SITE + "-gestao";
 const ARQ = { dados: [SITE, "dados.json", "../dados.json"], marketing: [SITE, "robo/marketing.json", "../robo/marketing.json"], vendas: [GESTAO, "vendas.json", "../../gestao/vendas.json"], fila: [SITE, "robo/fila.json", "../robo/fila.json"], equipe: [SITE, "robo/equipe.json", "../robo/equipe.json"] };
 const CATS = ["Moda", "Praia", "Beleza", "Casa", "Acessórios", "Calçados", "Masculino", "Infantil", "Eletrônicos", "Pet"], FORM = ["Foto", "Carrossel", "Reel", "Stories"];
 const $ = id => document.getElementById(id), D = {}, SHA = {};
@@ -140,7 +141,7 @@ async function medir(cod, desde) {
   l.sort((a, b) => b.qtd - a.qtd);
   return { visitas: await visitasDaPagina(um, visitas), grupo, cliques: l.reduce((s, x) => s + x.qtd, 0), produtos: l };
 }
-const visitasDaPagina = async (um, total) => await um("/" + SITE + "/") || total;
+const visitasDaPagina = async (um, total) => await um("/" + SITE + "/") + await um("/") || total; // endereço antigo + domínio próprio
 /* Revisão: junta tudo que espera um OK. O que tem dúvida aparece primeiro. */
 const LINK = /^https:\/\/(onelink\.shein\.com|s\.shopee\.com\.br)\/\S+$/;
 const dataBR = d => d ? d.split("-").reverse().slice(0, 2).join("/") : "";
