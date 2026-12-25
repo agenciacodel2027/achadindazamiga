@@ -158,3 +158,6 @@ body{text-align:center}
 .barra .marca,footer a{min-height:44px;display:inline-flex;align-items:center}.barra nav a{min-width:44px;min-height:44px}
 @media(max-width:599px){.pecas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}.pecas li button{grid-column:1;align-self:end;min-height:44px;line-height:1.2}.pecas li b{grid-column:1;align-self:start}.pecas li a{grid-column:2;grid-row:1/3;min-height:44px}}
 .corpo .botao,#listaPrecisa .botao{padding-inline:4px;white-space:nowrap}@media(max-width:599px){#grade .botao,.opcoes .botao,#listaPrecisa .botao{font-size:clamp(.78rem,3.9vw,1rem)}}
+
+/* Vídeos: nome e botão na mesma linha em toda a fileira */
+.video{display:flex;flex-direction:column}.video .nome{flex:1;display:flex;flex-direction:column}.video .nome b{margin-top:auto}
