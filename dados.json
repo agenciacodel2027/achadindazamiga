@@ -514,7 +514,7 @@
       "ranking": 0,
       "selo": "20 mil+ vendidos",
       "ativo": true,
-      "frase": "A mesa da ceia já fica pronta. O preço muda com a quantidade de taças.",
+      "frase": "A mesa da virada já fica pronta. O preço muda com a quantidade de taças.",
       "vendas": 20000
     },
     {
@@ -984,7 +984,7 @@
   "epocas": [
     {
       "id": "natal",
-      "ate": "2026-12-25",
+      "ate": "2026-12-24",
       "frase": "Neste Natal, o presente também é seu",
       "titulo": "O presente que você se dá",
       "texto": "Mimos e looks de fim de ano. Se for pra presentear, confere o prazo do seu CEP na loja antes de fechar.",

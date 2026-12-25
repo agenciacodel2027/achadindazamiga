@@ -161,3 +161,7 @@ body{text-align:center}
 
 /* Vídeos: nome e botão na mesma linha em toda a fileira */
 .video{display:flex;flex-direction:column}.video .nome{flex:1;display:flex;flex-direction:column}.video .nome b{margin-top:auto}
+
+/* Réveillon: estrelas douradas e brancas no lugar das lâmpadas de Natal */
+[data-epoca=reveillon] .luzes::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cpath d='M0 2Q33 22 66 2Q99 22 132 2' fill='none' stroke='%233d0820' stroke-width='2'/%3E%3Cg stroke='%233d0820' stroke-width='1.500'%3E%3Cpath transform='translate(33 21)' d='M0-10L2.500-2.500 10 0 2.500 2.500 0 10-2.500 2.500-10 0-2.500-2.500Z' fill='%23fbe38e'/%3E%3C/g%3E%3C/svg%3E")}
+[data-epoca=reveillon] .luzes::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 34'%3E%3Cg stroke='%233d0820' stroke-width='1.500'%3E%3Cpath transform='translate(99 21)' d='M0-10L2.500-2.500 10 0 2.500 2.500 0 10-2.500 2.500-10 0-2.500-2.500Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E")}
