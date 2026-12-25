@@ -304,6 +304,35 @@
       ],
       "status": "aprovado",
       "erro": ""
+    },
+    {
+      "id": "auto-copo-termico-2027-01-01",
+      "auto": true,
+      "produto": "copo-termico",
+      "data": "2027-01-01T12:00",
+      "formato": "Foto",
+      "tema": "Copo térmico inox com tampa e canudo",
+      "legenda": "Achado bom pra casa. Copo térmico inox com tampa e canudo. Vai pro trabalho e pra academia. Tem de 600 ml e de 1,2 litro. Na Shopee, 20 mil+ vendidos. R$ 39,99 no dia 23/12, e o preço pode mudar. Ficaria na sua casa ou é presente? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/copo-termico-2027-01-01.jpg"
+      ],
+      "status": "rascunho",
+      "erro": ""
+    },
+    {
+      "id": "auto-primer-2027-01-01",
+      "auto": true,
+      "produto": "primer",
+      "data": "2027-01-01T19:00",
+      "formato": "Reel",
+      "tema": "Primer SHEGLAM Camera On",
+      "legenda": "Cinco minutos e pronto. Primer SHEGLAM Camera On. O primeiro passo da make, antes da base. R$ 29,56 no dia 24/12, e o preço pode mudar. Você já usa algo assim? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/auto/primer-2027-01-01.mp4"
+      ],
+      "capa": "fotos/auto/primer-2027-01-01-capa.jpg",
+      "status": "rascunho",
+      "erro": ""
     }
   ]
 }

@@ -4,7 +4,7 @@
       "nome": "Buscador",
       "faz": "Procura os mais vendidos da Shopee e pega o seu link.",
       "ligado": true,
-      "ultima": "2026-12-24T18:25",
+      "ultima": "2026-12-25T07:02",
       "resultado": "8 produto(s) novo(s) da Shopee, com o seu link, para você revisar.",
       "avisos": [],
       "ok": true
@@ -13,7 +13,7 @@
       "nome": "Vitrine",
       "faz": "Atualiza os preços do site e avisa o que saiu do ar.",
       "ligado": true,
-      "ultima": "2026-12-24T18:25",
+      "ultima": "2026-12-25T07:02",
       "resultado": "0 preço(s) atualizado(s).",
       "avisos": [],
       "ok": true
@@ -22,8 +22,8 @@
       "nome": "Marketing",
       "faz": "Monta arte, vídeo curto e legenda para o Instagram.",
       "ligado": true,
-      "ultima": "2026-12-24T18:26",
-      "resultado": "5 post(s) montado(s), 5 esperando você.",
+      "ultima": "2026-12-25T07:02",
+      "resultado": "2 post(s) montado(s), 2 esperando você.",
       "avisos": [],
       "ok": true
     },
@@ -31,7 +31,7 @@
       "nome": "Comercial",
       "faz": "Escreve a mensagem do dia para o grupo do WhatsApp.",
       "ligado": true,
-      "ultima": "2026-12-24T18:26",
+      "ultima": "2026-12-25T07:02",
       "resultado": "Mensagem do grupo pronta para copiar.",
       "avisos": [],
       "ok": true
@@ -47,7 +47,7 @@
     }
   },
   "mensagem": {
-    "data": "2026-12-24",
-    "texto": "🛍️ *Achadinhos de hoje*\n\n*Adesivos de unha metalizados, pétalas douradas*\nR$ 17,00 (visto em 22/12) na Shopee\nhttps://s.shopee.com.br/2gDhc9Iumu\n\n*Churrasqueira elétrica de bancada*\nR$ 89,90 (visto em 22/12) na Shopee\nhttps://s.shopee.com.br/qm3QlqhEj\n\n*Potes herméticos de vidro, 370 ml*\nR$ 28,90 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/4VfLnWgs3w\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
+    "data": "2026-12-25",
+    "texto": "🛍️ *Achadinhos de hoje*\n\n*Brincos de flor dourados*\nR$ 16,51 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3ov93l8idg?ismg_ol=5zHoYPf5lAj_01_KOC-C\n\n*Top tomara que caia marrom mocha*\nR$ 35,99 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3p5495idy7?ismg_ol=FLoPuCFKoH5_01_KOC-C\n\n*Primer SHEGLAM Camera On*\nR$ 29,56 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3p5c59sabf?ismg_ol=Ev564nW4qXh_01_KOC-C\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
   }
 }
