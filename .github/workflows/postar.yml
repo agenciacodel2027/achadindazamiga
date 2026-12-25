@@ -26,4 +26,4 @@ jobs:
         env:
           MODO: ${{ (inputs.testar || github.event.schedule == '37 9 * * 1') && '--testar' || '' }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          SITE_URL: https://agenciacodel2027.github.io/achadindazamiga
+          SITE_URL: https://achadindazamiga.com.br
