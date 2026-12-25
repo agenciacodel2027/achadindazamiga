@@ -101,8 +101,10 @@ async function abrir() {
   if (g) { $("grupo").hidden = $("grupoTopo").hidden = false; $("grupoTexto").textContent = c.grupoTexto || "Entra que eu mando os achados do dia por lá."; for (const i of ["grupoLink", "grupoTopo"]) { $(i).href = g; $(i).onclick = () => contar("grupo"); } }
   // Tema de época: vale até a data "ate" (horário de Brasília) e troca ou some sozinho
   const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), t = (d.epocas || []).find(x => x.ate >= dia && (!x.de || x.de <= dia));
+  if (t) document.body.dataset.epoca = t.id; else delete document.body.dataset.epoca;
+  document.querySelector("meta[name=theme-color]").content = t && t.id === "reveillon" ? "#fffdf7" : "#ff4f64";
   if (t) {
-    document.body.dataset.epoca = t.id; $("luzes").hidden = false; if (t.frase) $("frase").textContent = t.frase;
+    $("luzes").hidden = false; if (t.frase) $("frase").textContent = t.frase;
     const l = t.itens.map(i => porId[i]).filter(Boolean);
     if (l.length) { $("epoca").hidden = false; $("epocaTitulo").textContent = t.titulo; $("epocaTexto").textContent = t.texto; $("epocaItens").append(...l.map(card)); }
   }
