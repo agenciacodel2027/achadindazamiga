@@ -397,9 +397,10 @@
       "midia": [
         "fotos/auto/adesivo-silicone-2026-12-26-story.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": true
+      "ia": true,
+      "ig": "18167744260454642"
     }
   ]
 }
