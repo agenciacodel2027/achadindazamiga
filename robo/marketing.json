@@ -58,8 +58,9 @@
       "midia": [
         "fotos/reel-biquini-amarelo.mp4"
       ],
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18673298617053806"
     },
     {
       "id": "p-adesivo-silicone",
@@ -371,6 +372,19 @@
       "erro": "",
       "ia": true,
       "ig": "18441637381197300"
+    },
+    {
+      "id": "st-p-biquini-amarelo",
+      "data": "2026-12-26T12:37",
+      "formato": "Stories",
+      "tema": "Story: Biquíni amarelo",
+      "legenda": "",
+      "midia": [
+        "fotos/reel-biquini-amarelo.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
