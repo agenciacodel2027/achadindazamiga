@@ -74,6 +74,15 @@ def tem_ia(p):
     return p.get("ia", not p.get("auto"))
 
 
+def story(d, p, agora):
+    """Põe na fila o Story do post que acabou de sair: o mesmo vídeo ou a arte em pé. Sai na rodada seguinte."""
+    i = "st-" + p["id"]
+    if p["formato"] not in ("Foto", "Reel") or p.get("semStory") or any(x["id"] == i for x in d["posts"]):
+        return
+    d["posts"].append({"id": i, "data": agora.strftime("%Y-%m-%dT%H:%M"), "formato": "Stories", "tema": "Story: " + p["tema"], "legenda": "",
+                       "midia": [p.get("story") or p["midia"][0]], "status": "aprovado", "erro": "", "ia": tem_ia(p), **({"semOk": True} if p.get("semOk") else {})})
+
+
 def quando(p):
     return datetime.fromisoformat(p["data"]).replace(tzinfo=BR)
 
@@ -154,6 +163,8 @@ def rodar(agora, simular):
                 p["erro"] = "saiu sem o rótulo de IA: ligar no app"
         except Exception:
             p["erro"] = "conferir o rótulo de IA no app"
+    if p["status"] == "publicado":
+        story(d, p, agora)
     gravar(d, "Robo: " + p["status"])
     return 0 if p["status"] == "publicado" else 1
 

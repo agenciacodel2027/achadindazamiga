@@ -273,6 +273,13 @@ def criativo(a, formato, base):
         return out, capa
 
 
+def arte_story(a, f, base, avisos):
+    """Foto ganha uma arte em pé para o Story. Se falhar, o Story usa a própria foto do post."""
+    if f != "Foto": return {}
+    try: return {"story": criativo(a, "Stories", base + "-story")[0]}
+    except Exception as e: avisos.append(f"{a['nome']}: Story sem arte própria ({str(e)[:80]})"); return {}
+
+
 def legenda(a):
     g = GANCHOS.get(a["categoria"], GANCHOS["Casa"]); v = f" Na {loja(a)}, {a['selo']}." if "vendid" in (a.get("selo") or "") else ""
     abre = g[(sum(map(ord, a["id"])) + 1) % len(g)]; abre += "" if abre[-1] in "?!." else "."
@@ -283,10 +290,10 @@ def marketing_auto(D, posts, t):
     """Posts de HOJE com os produtos que entraram hoje: o preço foi visto nesta manhã. No máximo 2 posts por dia, somando os de vocês."""
     hoje, avisos, feitos = t.date().isoformat(), [], 0
     for p in [p for p in posts if p.get("auto") and p["status"] == "rascunho" and p["data"][:10] <= hoje]:
-        for m in [*p["midia"], p.get("capa")]:
+        for m in [*p["midia"], p.get("capa"), p.get("story")]:
             if m and m.startswith("fotos/auto/"): (SITE / m).unlink(missing_ok=True)
         posts.remove(p)
-    do_dia = [p for p in posts if p["data"][:10] == hoje and p["status"] != "rascunho"]
+    do_dia = [p for p in posts if p["data"][:10] == hoje and p["status"] != "rascunho" and p["formato"] != "Stories"]  # Story não gasta vaga de post
     ja = {p.get("produto") for p in posts}
     novos = [a for a in D["dados"]["achados"] if a["ativo"] and a.get("autoEm") == hoje and a["precoVisto"] == hoje and a["id"] not in ja and LINK_OK.match(a["link"])]
     vagas = [f"{hoje}T{h}:00" for h in ("12", "19") if f"{hoje}T{h}" not in {p["data"][:13] for p in do_dia} and f"{hoje}T{h}:00" > (t + timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M")]
@@ -295,7 +302,7 @@ def marketing_auto(D, posts, t):
             a = novos.pop(0); f = "Foto" if vaga[11:13] == "12" else "Reel"
             try: arq, capa = criativo(a, f, f"fotos/auto/{a['id']}-{hoje}")
             except Exception as e: avisos.append(f"{a['nome']}: {str(e)[:120]}"); continue
-            posts.append({"id": f"auto-{a['id']}-{hoje}", "auto": True, "semOk": True, "produto": a["id"], "data": vaga, "formato": f, "tema": a["nome"], "legenda": legenda(a), "midia": [arq], **({"capa": capa} if capa else {}), "status": "aprovado", "erro": ""}); feitos += 1; break
+            posts.append({"id": f"auto-{a['id']}-{hoje}", "auto": True, "semOk": True, "produto": a["id"], "data": vaga, "formato": f, "tema": a["nome"], "legenda": legenda(a), "midia": [arq], **({"capa": capa} if capa else {}), **arte_story(a, f, f"fotos/auto/{a['id']}-{hoje}", avisos), "status": "aprovado", "erro": ""}); feitos += 1; break
     return f"{feitos} post(s) automáticos para hoje. {len(do_dia)} já estavam marcados.", avisos
 
 
@@ -305,10 +312,10 @@ def marketing(D):
     if automatico_ligado(D): return marketing_auto(D, posts, t)
     limite = (t - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M")
     for p in [p for p in posts if p.get("auto") and p["status"] == "rascunho" and p["data"] < limite]:
-        for m in [*p["midia"], p.get("capa")]:
+        for m in [*p["midia"], p.get("capa"), p.get("story")]:
             if m and m.startswith("fotos/auto/"): (SITE / m).unlink(missing_ok=True)
         posts.remove(p)
-    ocupados, corte = {p["data"][:13] for p in posts}, (t - timedelta(days=14)).strftime("%Y-%m-%d")
+    ocupados, corte = {p["data"][:13] for p in posts if p["formato"] != "Stories"}, (t - timedelta(days=14)).strftime("%Y-%m-%d")
     recentes = {p.get("produto") for p in posts if p["data"] >= corte} | {a["id"] for a in D["dados"]["achados"] for p in posts if p["data"] >= corte and any(a["id"] in m for m in p["midia"])}
     bons = [a for a in D["dados"]["achados"] if a["ativo"] and a["preco"] and a["foto"] and LINK_OK.match(a["link"]) and a["id"] not in recentes and not a.get("semPost") and (t.date() - datetime.fromisoformat(a["precoVisto"]).date()).days <= 3]
     bons.sort(key=lambda a: (a.get("vendas") or 0, -(a.get("ranking") or 99)), reverse=True)
@@ -322,7 +329,7 @@ def marketing(D):
         f = "Reel" if feitos % 2 else "Foto"; base = f"fotos/auto/{a['id']}-{vaga[:10]}"
         try: arq, capa = criativo(a, f, base)
         except Exception as e: avisos.append(f"{a['nome']}: {str(e)[:120]}"); continue
-        posts.append({"id": f"auto-{a['id']}-{vaga[:10]}", "auto": True, "produto": a["id"], "data": vaga + ":00", "formato": f, "tema": a["nome"], "legenda": legenda(a), "midia": [arq], **({"capa": capa} if capa else {}), "status": "rascunho", "erro": ""}); feitos += 1
+        posts.append({"id": f"auto-{a['id']}-{vaga[:10]}", "auto": True, "produto": a["id"], "data": vaga + ":00", "formato": f, "tema": a["nome"], "legenda": legenda(a), "midia": [arq], **({"capa": capa} if capa else {}), **arte_story(a, f, base, avisos), "status": "rascunho", "erro": ""}); feitos += 1
     if not bons: avisos.append("Sem produto com preço recente para divulgar. Confira os preços no painel.")
     return f"{feitos} post(s) montado(s), {esperando + feitos} esperando você.", avisos
 
