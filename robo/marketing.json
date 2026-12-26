@@ -71,7 +71,8 @@
         "fotos/arte-adesivo-silicone.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/adesivo-silicone-2026-12-26-story.jpg"
     },
     {
       "id": "p-rimel",
@@ -95,7 +96,8 @@
         "fotos/arte-bermuda-jeans.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/bermuda-jeans-2026-12-28-story.jpg"
     },
     {
       "id": "p-garimpo-shein",
@@ -219,7 +221,8 @@
         "fotos/auto/tacas-2026-12-27.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/tacas-2026-12-27-story.jpg"
     },
     {
       "id": "auto-regata-forrada-2026-12-28",
@@ -248,7 +251,8 @@
         "fotos/auto/toalha-banhao-2026-12-29.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/toalha-banhao-2026-12-29-story.jpg"
     },
     {
       "id": "auto-gel-sobrancelha-2026-12-30",
@@ -277,7 +281,8 @@
         "fotos/auto/top-mocha-2026-12-30.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/top-mocha-2026-12-30-story.jpg"
     },
     {
       "id": "auto-maio-preto-2026-12-31",
@@ -306,7 +311,8 @@
         "fotos/auto/bolsa-preta-2026-12-31.jpg"
       ],
       "status": "aprovado",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/bolsa-preta-2026-12-31-story.jpg"
     },
     {
       "id": "auto-copo-termico-2027-01-01",
@@ -320,7 +326,8 @@
         "fotos/auto/copo-termico-2027-01-01.jpg"
       ],
       "status": "rascunho",
-      "erro": ""
+      "erro": "",
+      "story": "fotos/auto/copo-termico-2027-01-01-story.jpg"
     },
     {
       "id": "auto-primer-2027-01-01",
