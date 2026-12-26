@@ -71,9 +71,10 @@
       "midia": [
         "fotos/arte-adesivo-silicone.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/adesivo-silicone-2026-12-26-story.jpg"
+      "story": "fotos/auto/adesivo-silicone-2026-12-26-story.jpg",
+      "ig": "18139649404592025"
     },
     {
       "id": "p-rimel",
@@ -386,6 +387,19 @@
       "erro": "",
       "ia": true,
       "ig": "18106278080069608"
+    },
+    {
+      "id": "st-p-adesivo-silicone",
+      "data": "2026-12-26T19:37",
+      "formato": "Stories",
+      "tema": "Story: Adesivo de silicone",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/adesivo-silicone-2026-12-26-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
