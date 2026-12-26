@@ -350,6 +350,19 @@
       "erro": "",
       "ia": true,
       "ig": "17923794606517291"
+    },
+    {
+      "id": "st-virada-lojinha",
+      "data": "2026-12-26T00:39",
+      "formato": "Stories",
+      "tema": "Story: look da virada",
+      "legenda": "",
+      "midia": [
+        "fotos/reel-virada-lojinha.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
