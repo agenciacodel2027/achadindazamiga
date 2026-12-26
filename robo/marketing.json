@@ -360,9 +360,10 @@
       "midia": [
         "fotos/reel-virada-lojinha.mp4"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": true
+      "ia": true,
+      "ig": "18441637381197300"
     }
   ]
 }
