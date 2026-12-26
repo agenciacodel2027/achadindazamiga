@@ -336,6 +336,19 @@
       "capa": "fotos/auto/primer-2027-01-01-capa.jpg",
       "status": "rascunho",
       "erro": ""
+    },
+    {
+      "id": "p-virada-lojinha",
+      "data": "2026-12-25T21:28",
+      "formato": "Reel",
+      "tema": "Look da virada",
+      "legenda": "Look da virada em tons claros: vestido, brincos e saia de praia. Se for pra usar dia 31, olha primeiro o prazo do seu CEP. Qual você levava? Link na bio. #publi #achadinhos #shein",
+      "midia": [
+        "fotos/reel-virada-lojinha.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
