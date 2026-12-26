@@ -382,9 +382,10 @@
       "midia": [
         "fotos/reel-biquini-amarelo.mp4"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": true
+      "ia": true,
+      "ig": "18106278080069608"
     }
   ]
 }
