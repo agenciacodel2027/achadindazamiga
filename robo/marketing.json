@@ -325,7 +325,7 @@
       "midia": [
         "fotos/auto/copo-termico-2027-01-01.jpg"
       ],
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": "",
       "story": "fotos/auto/copo-termico-2027-01-01-story.jpg"
     },
@@ -341,7 +341,7 @@
         "fotos/auto/primer-2027-01-01.mp4"
       ],
       "capa": "fotos/auto/primer-2027-01-01-capa.jpg",
-      "status": "rascunho",
+      "status": "aprovado",
       "erro": ""
     },
     {
