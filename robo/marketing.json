@@ -223,9 +223,10 @@
       "midia": [
         "fotos/auto/tacas-2026-12-27.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/tacas-2026-12-27-story.jpg"
+      "story": "fotos/auto/tacas-2026-12-27-story.jpg",
+      "ig": "18136661512889821"
     },
     {
       "id": "auto-regata-forrada-2026-12-28",
@@ -416,6 +417,19 @@
       "erro": "",
       "ia": true,
       "ig": "18020588369989331"
+    },
+    {
+      "id": "st-auto-tacas-2026-12-27",
+      "data": "2026-12-27T19:41",
+      "formato": "Stories",
+      "tema": "Story: Jogo de taças de vidro bico de jaca, 340 ml",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/tacas-2026-12-27-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
