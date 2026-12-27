@@ -4,7 +4,7 @@
       "nome": "Automático",
       "faz": "Coloca até 3 produtos da Shopee por dia no site e publica até 2 posts por dia no Instagram, sem esperar aprovação. Pause para voltar a aprovar tudo.",
       "ligado": true,
-      "ultima": "2026-12-26T06:54",
+      "ultima": "2026-12-27T06:55",
       "resultado": "3 produto(s) de hoje no site. 0 saíram por passar de 7 dias.",
       "avisos": [],
       "ok": true
@@ -13,7 +13,7 @@
       "nome": "Buscador",
       "faz": "Procura os mais vendidos da Shopee e pega o seu link.",
       "ligado": true,
-      "ultima": "2026-12-26T06:53",
+      "ultima": "2026-12-27T06:55",
       "resultado": "O automático está escolhendo os produtos.",
       "avisos": [],
       "ok": true
@@ -22,10 +22,10 @@
       "nome": "Vitrine",
       "faz": "Atualiza os preços do site e avisa o que saiu do ar.",
       "ligado": true,
-      "ultima": "2026-12-26T06:54",
+      "ultima": "2026-12-27T06:55",
       "resultado": "0 preço(s) atualizado(s).",
       "avisos": [
-        "28 produto(s) com preço visto há mais de 3 dias."
+        "41 produto(s) com preço visto há mais de 3 dias."
       ],
       "ok": true
     },
@@ -33,7 +33,7 @@
       "nome": "Marketing",
       "faz": "Monta arte, vídeo curto e legenda para o Instagram.",
       "ligado": true,
-      "ultima": "2026-12-26T06:54",
+      "ultima": "2026-12-27T06:55",
       "resultado": "0 post(s) automáticos para hoje. 2 já estavam marcados.",
       "avisos": [],
       "ok": true
@@ -42,7 +42,7 @@
       "nome": "Comercial",
       "faz": "Escreve a mensagem do dia para o grupo do WhatsApp.",
       "ligado": true,
-      "ultima": "2026-12-26T06:54",
+      "ultima": "2026-12-27T06:55",
       "resultado": "Mensagem do grupo pronta para copiar.",
       "avisos": [],
       "ok": true
@@ -58,7 +58,7 @@
     }
   },
   "mensagem": {
-    "data": "2026-12-26",
-    "texto": "🛍️ *Achadinhos de hoje*\n\n*Kit colcha bouti dupla face, casal*\nR$ 68,85 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/5qAk6iulxb\n\n*Kit 5 tigelas de vidro com tampa*\nR$ 24,90 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/7fcOI5evOd\n\n*Kit de xícaras Gratidão com pires de madeira*\nR$ 38,39 (visto em 23/12) na Shopee\nhttps://s.shopee.com.br/907lsXrRmj\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
+    "data": "2026-12-27",
+    "texto": "🛍️ *Achadinhos de hoje*\n\n*Esponja de maquiagem SHEGLAM*\nR$ 8,95 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3p5m0fck69?ismg_ol=H5KQjKuyl43_01_KOC-C\n\n*Corretor de olheiras SHEGLAM, tom pêssego*\nR$ 19,96 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3p5twju6od?ismg_ol=BaNIqiARAeQ_01_KOC-C\n\n*Calça jeans azul médio, cintura alta e soltinha*\nR$ 204,95 (visto em 24/12) na Shein\nhttps://onelink.shein.com/65/6c3oqz76bbbs?ismg_ol=5rU5FQYWzut_01_KOC-C\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
   }
 }
