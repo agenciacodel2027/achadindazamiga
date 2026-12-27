@@ -427,9 +427,10 @@
       "midia": [
         "fotos/auto/tacas-2026-12-27-story.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": false
+      "ia": false,
+      "ig": "18141765718676823"
     }
   ]
 }
