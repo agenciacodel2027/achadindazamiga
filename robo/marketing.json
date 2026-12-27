@@ -85,8 +85,9 @@
       "midia": [
         "fotos/reel-rimel.mp4"
       ],
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18117020120577296"
     },
     {
       "id": "p-bermuda-jeans",
@@ -401,6 +402,19 @@
       "erro": "",
       "ia": true,
       "ig": "18167744260454642"
+    },
+    {
+      "id": "st-p-rimel",
+      "data": "2026-12-27T12:37",
+      "formato": "Stories",
+      "tema": "Story: Rímel SHEGLAM",
+      "legenda": "",
+      "midia": [
+        "fotos/reel-rimel.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
