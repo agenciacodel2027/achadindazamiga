@@ -241,8 +241,9 @@
         "fotos/auto/regata-forrada-2026-12-28.mp4"
       ],
       "capa": "fotos/auto/regata-forrada-2026-12-28-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "17967237717254800"
     },
     {
       "id": "auto-toalha-banhao-2026-12-29",
@@ -446,6 +447,19 @@
       "erro": "",
       "ia": true,
       "ig": "18111697061526978"
+    },
+    {
+      "id": "st-auto-regata-forrada-2026-12-28",
+      "data": "2026-12-28T19:45",
+      "formato": "Stories",
+      "tema": "Story: Regata forrada de decote quadrado",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/regata-forrada-2026-12-28.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
