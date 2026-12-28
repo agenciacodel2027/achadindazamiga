@@ -98,9 +98,10 @@
       "midia": [
         "fotos/arte-bermuda-jeans.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/bermuda-jeans-2026-12-28-story.jpg"
+      "story": "fotos/auto/bermuda-jeans-2026-12-28-story.jpg",
+      "ig": "18348565996260534"
     },
     {
       "id": "p-garimpo-shein",
@@ -431,6 +432,19 @@
       "erro": "",
       "ia": false,
       "ig": "18141765718676823"
+    },
+    {
+      "id": "st-p-bermuda-jeans",
+      "data": "2026-12-28T12:52",
+      "formato": "Stories",
+      "tema": "Story: Bermuda jeans",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/bermuda-jeans-2026-12-28-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
