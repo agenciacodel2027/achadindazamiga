@@ -124,8 +124,9 @@
       "midia": [
         "fotos/reel-garimpo-shopee.mp4"
       ],
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18143821027642416"
     },
     {
       "id": "p-comercial-lojinha",
@@ -461,6 +462,19 @@
       "erro": "",
       "ia": false,
       "ig": "18040726745911324"
+    },
+    {
+      "id": "st-p-garimpo-shopee",
+      "data": "2026-12-29T12:53",
+      "formato": "Stories",
+      "tema": "Story: Garimpo da Shopee, narrado",
+      "legenda": "",
+      "midia": [
+        "fotos/reel-garimpo-shopee.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": true
     }
   ]
 }
