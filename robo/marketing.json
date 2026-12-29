@@ -257,9 +257,10 @@
       "midia": [
         "fotos/auto/toalha-banhao-2026-12-29.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/toalha-banhao-2026-12-29-story.jpg"
+      "story": "fotos/auto/toalha-banhao-2026-12-29-story.jpg",
+      "ig": "17926605189234260"
     },
     {
       "id": "auto-gel-sobrancelha-2026-12-30",
@@ -476,6 +477,19 @@
       "erro": "",
       "ia": true,
       "ig": "18122388566140532"
+    },
+    {
+      "id": "st-auto-toalha-banhao-2026-12-29",
+      "data": "2026-12-29T19:39",
+      "formato": "Stories",
+      "tema": "Story: Toalha banhão 100% algodão",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/toalha-banhao-2026-12-29-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
