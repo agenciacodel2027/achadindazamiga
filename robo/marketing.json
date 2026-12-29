@@ -472,9 +472,10 @@
       "midia": [
         "fotos/reel-garimpo-shopee.mp4"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": true
+      "ia": true,
+      "ig": "18122388566140532"
     }
   ]
 }
