@@ -289,9 +289,10 @@
       "midia": [
         "fotos/auto/top-mocha-2026-12-30.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/top-mocha-2026-12-30-story.jpg"
+      "story": "fotos/auto/top-mocha-2026-12-30-story.jpg",
+      "ig": "18714823426000183"
     },
     {
       "id": "auto-maio-preto-2026-12-31",
@@ -506,6 +507,19 @@
       "erro": "",
       "ia": false,
       "ig": "18087416624345757"
+    },
+    {
+      "id": "st-auto-top-mocha-2026-12-30",
+      "data": "2026-12-30T19:43",
+      "formato": "Stories",
+      "tema": "Story: Top tomara que caia marrom mocha",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/top-mocha-2026-12-30-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
