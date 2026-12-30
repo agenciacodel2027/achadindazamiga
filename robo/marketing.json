@@ -274,8 +274,9 @@
         "fotos/auto/gel-sobrancelha-2026-12-30.mp4"
       ],
       "capa": "fotos/auto/gel-sobrancelha-2026-12-30-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18026143247992829"
     },
     {
       "id": "auto-top-mocha-2026-12-30",
@@ -491,6 +492,19 @@
       "erro": "",
       "ia": false,
       "ig": "18122729549177308"
+    },
+    {
+      "id": "st-auto-gel-sobrancelha-2026-12-30",
+      "data": "2026-12-30T12:53",
+      "formato": "Stories",
+      "tema": "Story: Gel para sobrancelha SHEGLAM",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/gel-sobrancelha-2026-12-30.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
