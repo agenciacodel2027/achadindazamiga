@@ -517,9 +517,10 @@
       "midia": [
         "fotos/auto/top-mocha-2026-12-30-story.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": false
+      "ia": false,
+      "ig": "18405585511201718"
     }
   ]
 }
