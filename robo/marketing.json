@@ -306,8 +306,9 @@
         "fotos/auto/maio-preto-2026-12-31.mp4"
       ],
       "capa": "fotos/auto/maio-preto-2026-12-31-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18117962369225101"
     },
     {
       "id": "auto-bolsa-preta-2026-12-31",
@@ -521,6 +522,19 @@
       "erro": "",
       "ia": false,
       "ig": "18405585511201718"
+    },
+    {
+      "id": "st-auto-maio-preto-2026-12-31",
+      "data": "2026-12-31T12:51",
+      "formato": "Stories",
+      "tema": "Story: Maiô preto de alça larga",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/maio-preto-2026-12-31.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
