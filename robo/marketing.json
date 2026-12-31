@@ -532,9 +532,10 @@
       "midia": [
         "fotos/auto/maio-preto-2026-12-31.mp4"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": false
+      "ia": false,
+      "ig": "18161652070493618"
     }
   ]
 }
