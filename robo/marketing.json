@@ -321,9 +321,10 @@
       "midia": [
         "fotos/auto/bolsa-preta-2026-12-31.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/bolsa-preta-2026-12-31-story.jpg"
+      "story": "fotos/auto/bolsa-preta-2026-12-31-story.jpg",
+      "ig": "18152419375581706"
     },
     {
       "id": "auto-copo-termico-2027-01-01",
@@ -536,6 +537,19 @@
       "erro": "",
       "ia": false,
       "ig": "18161652070493618"
+    },
+    {
+      "id": "st-auto-bolsa-preta-2026-12-31",
+      "data": "2026-12-31T19:42",
+      "formato": "Stories",
+      "tema": "Story: Bolsa de ombro preta com fivelas",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/bolsa-preta-2026-12-31-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
