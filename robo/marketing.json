@@ -337,9 +337,10 @@
       "midia": [
         "fotos/auto/copo-termico-2027-01-01.jpg"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "story": "fotos/auto/copo-termico-2027-01-01-story.jpg"
+      "story": "fotos/auto/copo-termico-2027-01-01-story.jpg",
+      "ig": "18664819714003871"
     },
     {
       "id": "auto-primer-2027-01-01",
@@ -551,6 +552,19 @@
       "erro": "",
       "ia": false,
       "ig": "18167022724505439"
+    },
+    {
+      "id": "st-auto-copo-termico-2027-01-01",
+      "data": "2027-01-01T12:51",
+      "formato": "Stories",
+      "tema": "Story: Copo térmico inox com tampa e canudo",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/copo-termico-2027-01-01-story.jpg"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
