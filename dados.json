@@ -892,7 +892,7 @@
       "frase": "Com regata ou camiseta, o look já tá pronto.",
       "ranking": 0,
       "destaque": false,
-      "ativo": true,
+      "ativo": false,
       "autoEm": "2026-12-25"
     },
     {
@@ -908,7 +908,7 @@
       "frase": "Na mão ou atravessada, você escolhe.",
       "ranking": 0,
       "destaque": false,
-      "ativo": true,
+      "ativo": false,
       "autoEm": "2026-12-25"
     },
     {
@@ -924,7 +924,7 @@
       "frase": "Uma pra desembaraçar, outra pra massagear na lavagem.",
       "ranking": 0,
       "destaque": false,
-      "ativo": true,
+      "ativo": false,
       "autoEm": "2026-12-25"
     },
     {
@@ -1214,6 +1214,54 @@
       "destaque": false,
       "ativo": true,
       "autoEm": "2026-12-31"
+    },
+    {
+      "id": "sp-22698479252",
+      "itemId": "22698479252",
+      "nome": "Kit 7 Potes hermético",
+      "categoria": "Casa",
+      "preco": 65.99,
+      "precoVisto": "2027-01-01",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1405493603%2F22698479252&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22698479252.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-01"
+    },
+    {
+      "id": "sp-22695049127",
+      "itemId": "22695049127",
+      "nome": "Blusa Feminina Estampada Algodão Premium Manga Curta",
+      "categoria": "Moda",
+      "preco": 24.9,
+      "precoVisto": "2027-01-01",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1874610572%2F22695049127&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22695049127.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-01"
+    },
+    {
+      "id": "sp-58257632888",
+      "itemId": "58257632888",
+      "nome": "Bolsa Feminina Transversal Pequena Couro Pu Resistente Leve",
+      "categoria": "Acessórios",
+      "preco": 55.99,
+      "precoVisto": "2027-01-01",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F205996994%2F58257632888&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-58257632888.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-01"
     }
   ],
   "necessidades": [
