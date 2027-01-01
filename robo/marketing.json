@@ -354,8 +354,9 @@
         "fotos/auto/primer-2027-01-01.mp4"
       ],
       "capa": "fotos/auto/primer-2027-01-01-capa.jpg",
-      "status": "publicando",
-      "erro": ""
+      "status": "publicado",
+      "erro": "",
+      "ig": "18478257199187321"
     },
     {
       "id": "p-virada-lojinha",
@@ -566,6 +567,19 @@
       "erro": "",
       "ia": false,
       "ig": "18661568263014359"
+    },
+    {
+      "id": "st-auto-primer-2027-01-01",
+      "data": "2027-01-01T19:39",
+      "formato": "Stories",
+      "tema": "Story: Primer SHEGLAM Camera On",
+      "legenda": "",
+      "midia": [
+        "fotos/auto/primer-2027-01-01.mp4"
+      ],
+      "status": "aprovado",
+      "erro": "",
+      "ia": false
     }
   ]
 }
