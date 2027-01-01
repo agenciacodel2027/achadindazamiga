@@ -577,9 +577,10 @@
       "midia": [
         "fotos/auto/primer-2027-01-01.mp4"
       ],
-      "status": "publicando",
+      "status": "publicado",
       "erro": "",
-      "ia": false
+      "ia": false,
+      "ig": "18115481708232137"
     }
   ]
 }
