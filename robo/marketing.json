@@ -581,6 +581,38 @@
       "erro": "",
       "ia": false,
       "ig": "18115481708232137"
+    },
+    {
+      "id": "auto-sp-58270941894-2027-01-02",
+      "auto": true,
+      "semOk": true,
+      "produto": "sp-58270941894",
+      "data": "2027-01-02T12:00",
+      "formato": "Foto",
+      "tema": "Blusa Feminina Pipoca Moda Blogueira Inverno Frio Tricô",
+      "legenda": "Esse look resolve o dia. Blusa Feminina Pipoca Moda Blogueira Inverno Frio Tricô. R$ 54,99 no dia 02/01, e o preço pode mudar. Usaria no trabalho ou no passeio? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/sp-58270941894-2027-01-02.jpg"
+      ],
+      "story": "fotos/auto/sp-58270941894-2027-01-02-story.jpg",
+      "status": "aprovado",
+      "erro": ""
+    },
+    {
+      "id": "auto-sp-22894313668-2027-01-02",
+      "auto": true,
+      "semOk": true,
+      "produto": "sp-22894313668",
+      "data": "2027-01-02T19:00",
+      "formato": "Reel",
+      "tema": "Bolsa Feminina Tamanho Média Transversal De Lado Com Alça",
+      "legenda": "Básico com um toque a mais. Bolsa Feminina Tamanho Média Transversal De Lado Com Alça. R$ 55,99 no dia 02/01, e o preço pode mudar. Pra você ou pra dar de presente? Link na bio. #publi #achadinhos #shopee",
+      "midia": [
+        "fotos/auto/sp-22894313668-2027-01-02.mp4"
+      ],
+      "capa": "fotos/auto/sp-22894313668-2027-01-02-capa.jpg",
+      "status": "aprovado",
+      "erro": ""
     }
   ]
 }

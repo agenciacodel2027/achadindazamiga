@@ -4,8 +4,8 @@
       "nome": "Automático",
       "faz": "Coloca até 3 produtos da Shopee por dia no site e publica até 2 posts por dia no Instagram, sem esperar aprovação. Pause para voltar a aprovar tudo.",
       "ligado": true,
-      "ultima": "2027-01-01T07:03",
-      "resultado": "3 produto(s) de hoje no site. 3 saíram por passar de 7 dias.",
+      "ultima": "2027-01-02T06:54",
+      "resultado": "3 produto(s) de hoje no site. 2 saíram por passar de 7 dias.",
       "avisos": [],
       "ok": true
     },
@@ -13,7 +13,7 @@
       "nome": "Buscador",
       "faz": "Procura os mais vendidos da Shopee e pega o seu link.",
       "ligado": true,
-      "ultima": "2027-01-01T07:03",
+      "ultima": "2027-01-02T06:54",
       "resultado": "O automático está escolhendo os produtos.",
       "avisos": [],
       "ok": true
@@ -22,8 +22,8 @@
       "nome": "Vitrine",
       "faz": "Atualiza os preços do site e avisa o que saiu do ar.",
       "ligado": true,
-      "ultima": "2027-01-01T07:03",
-      "resultado": "0 preço(s) atualizado(s).",
+      "ultima": "2027-01-02T06:54",
+      "resultado": "1 preço(s) atualizado(s).",
       "avisos": [
         "67 produto(s) com preço visto há mais de 3 dias."
       ],
@@ -33,8 +33,8 @@
       "nome": "Marketing",
       "faz": "Monta arte, vídeo curto e legenda para o Instagram.",
       "ligado": true,
-      "ultima": "2027-01-01T07:03",
-      "resultado": "0 post(s) automáticos para hoje. 2 já estavam marcados.",
+      "ultima": "2027-01-02T06:55",
+      "resultado": "2 post(s) automáticos para hoje. 0 já estavam marcados.",
       "avisos": [],
       "ok": true
     },
@@ -42,7 +42,7 @@
       "nome": "Comercial",
       "faz": "Escreve a mensagem do dia para o grupo do WhatsApp.",
       "ligado": true,
-      "ultima": "2027-01-01T07:03",
+      "ultima": "2027-01-02T06:55",
       "resultado": "Mensagem do grupo pronta para copiar.",
       "avisos": [],
       "ok": true
@@ -58,7 +58,7 @@
     }
   },
   "mensagem": {
-    "data": "2027-01-01",
-    "texto": "🛍️ *Achadinhos de hoje*\n\n*Shampoo Morte Súbita Lola Cosmetics*\nR$ 29,90 (visto em 31/12) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1262603742%2F19499311353&affiliate_id=18379841454&sub_id=site\n\n*Luminária Ultra LED Recarregável E Portátil Sem Fio Tamanho*\nR$ 22,99 (visto em 31/12) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1398695038%2F58262951813&affiliate_id=18379841454&sub_id=site\n\n*Blusa Feminina Gótica Caveira Corvo Manga Longa Tiras*\nR$ 79,90 (visto em 31/12) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1552388681%2F58214330731&affiliate_id=18379841454&sub_id=site\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
+    "data": "2027-01-02",
+    "texto": "🛍️ *Achadinhos de hoje*\n\n*Blusa Feminina Pipoca Moda Blogueira Inverno Frio Tricô*\nR$ 54,99 (visto em 02/01) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1224470312%2F58270941894&affiliate_id=18379841454&sub_id=site\n\n*Bolsa Feminina Tamanho Média Transversal De Lado Com Alça*\nR$ 55,99 (visto em 02/01) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F205996994%2F22894313668&affiliate_id=18379841454&sub_id=site\n\n*Corretivo Líquido VIVAI 12 Cores e Média Cobertura*\nR$ 12,89 (visto em 02/01) na Shopee\nhttps://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F295735372%2F54021251112&affiliate_id=18379841454&sub_id=site\n\nO preço pode mudar a qualquer hora.\nPubli: ganho comissão pelos links."
   }
 }

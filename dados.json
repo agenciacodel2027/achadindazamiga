@@ -940,7 +940,7 @@
       "frase": "",
       "ranking": 0,
       "destaque": false,
-      "ativo": true,
+      "ativo": false,
       "autoEm": "2026-12-26"
     },
     {
@@ -972,7 +972,7 @@
       "frase": "",
       "ranking": 0,
       "destaque": false,
-      "ativo": true,
+      "ativo": false,
       "autoEm": "2026-12-26"
     },
     {
@@ -1093,7 +1093,7 @@
       "nome": "Kit 3 Mochila Feminina Escolar Holográfica com Lancheira",
       "categoria": "Acessórios",
       "preco": 179.99,
-      "precoVisto": "2026-12-29",
+      "precoVisto": "2027-01-02",
       "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1676487555%2F58267714819&affiliate_id=18379841454&sub_id=site",
       "foto": "fotos/sp-58267714819.jpg",
       "selo": "",
@@ -1262,6 +1262,54 @@
       "destaque": false,
       "ativo": true,
       "autoEm": "2027-01-01"
+    },
+    {
+      "id": "sp-58270941894",
+      "itemId": "58270941894",
+      "nome": "Blusa Feminina Pipoca Moda Blogueira Inverno Frio Tricô",
+      "categoria": "Moda",
+      "preco": 54.99,
+      "precoVisto": "2027-01-02",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1224470312%2F58270941894&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-58270941894.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-02"
+    },
+    {
+      "id": "sp-22894313668",
+      "itemId": "22894313668",
+      "nome": "Bolsa Feminina Tamanho Média Transversal De Lado Com Alça",
+      "categoria": "Acessórios",
+      "preco": 55.99,
+      "precoVisto": "2027-01-02",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F205996994%2F22894313668&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-22894313668.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-02"
+    },
+    {
+      "id": "sp-54021251112",
+      "itemId": "54021251112",
+      "nome": "Corretivo Líquido VIVAI 12 Cores e Média Cobertura",
+      "categoria": "Beleza",
+      "preco": 12.89,
+      "precoVisto": "2027-01-02",
+      "link": "https://s.shopee.com.br/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F295735372%2F54021251112&affiliate_id=18379841454&sub_id=site",
+      "foto": "fotos/sp-54021251112.jpg",
+      "selo": "",
+      "frase": "",
+      "ranking": 0,
+      "destaque": false,
+      "ativo": true,
+      "autoEm": "2027-01-02"
     }
   ],
   "necessidades": [
